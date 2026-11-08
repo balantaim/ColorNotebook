@@ -49,7 +49,7 @@ import com.martinatanasov.oasis.dialog_view.SelectColor;
 import com.martinatanasov.oasis.model.UserPermission;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.util.AppSettings;
-import com.martinatanasov.oasis.util.ConvertTimeToTxt;
+import com.martinatanasov.oasis.util.TimeConverterUtil;
 import com.martinatanasov.oasis.util.EventValidator;
 import com.martinatanasov.oasis.util.ScreenManager;
 import com.martinatanasov.oasis.util.event.AlarmEvent;
@@ -82,7 +82,7 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
     TimePickerDialog timePickerDialog;
     SwitchCompat allDaySw, soundNotSw, silentNotSw;
     private Calendar calendar, calendar1;
-    private final ConvertTimeToTxt timeToString = new ConvertTimeToTxt();
+    private final TimeConverterUtil timeToString = new TimeConverterUtil();
     private UpdateViewModel viewModel;
     private VibrationUtil vibration;
     private boolean is24HourFormat = true;
@@ -118,12 +118,7 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
 
         // Enable back button
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);// show back arrow
-//            Drawable arrow = getResources().getDrawable(R.drawable.ic_custom_arrow);
-//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-//                arrow.setTint(getResources().getColor(R.color.white, getTheme())); // set color
-//            }
-//            getSupportActionBar().setHomeAsUpIndicator(arrow);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_custom_arrow);
         }
 

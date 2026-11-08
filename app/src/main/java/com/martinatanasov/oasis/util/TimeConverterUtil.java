@@ -12,7 +12,7 @@
 
 package com.martinatanasov.oasis.util;
 
-public final class ConvertTimeToTxt {
+public final class TimeConverterUtil {
 
     public String intToTxtTime(int h, int m) {
         String s = "";

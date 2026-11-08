@@ -56,12 +56,7 @@ public class ChartActivity extends AppCompatActivity implements AppSettings {
 
         // Enable back button
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);// show back arrow
-//            Drawable arrow = getResources().getDrawable(R.drawable.ic_custom_arrow);
-//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-//                arrow.setTint(getResources().getColor(R.color.white, getTheme())); // set color
-//            }
-//            getSupportActionBar().setHomeAsUpIndicator(arrow);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_custom_arrow);
         }
 

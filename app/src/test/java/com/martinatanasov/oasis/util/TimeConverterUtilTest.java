@@ -17,33 +17,33 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Before;
 import org.junit.Test;
 
-public class ConvertTimeToTxtTest {
+public class TimeConverterUtilTest {
 
-    private ConvertTimeToTxt convertTimeToTxt;
+    private TimeConverterUtil timeConverterUtil;
 
     @Before
     public void setUp() {
-        convertTimeToTxt = new ConvertTimeToTxt();
+        timeConverterUtil = new TimeConverterUtil();
     }
 
     @Test
     public void testIntToTxtTimeSingleDigits() {
-        assertEquals("05:08", convertTimeToTxt.intToTxtTime(5, 8));
+        assertEquals("05:08", timeConverterUtil.intToTxtTime(5, 8));
     }
 
     @Test
     public void testIntToTxtTimeDoubleDigits() {
-        assertEquals("14:35", convertTimeToTxt.intToTxtTime(14, 35));
+        assertEquals("14:35", timeConverterUtil.intToTxtTime(14, 35));
     }
 
     @Test
     public void testIntToTxtTimeZero() {
-        assertEquals("00:00", convertTimeToTxt.intToTxtTime(0, 0));
+        assertEquals("00:00", timeConverterUtil.intToTxtTime(0, 0));
     }
 
     @Test
     public void testIntToTxtTimeMaxTime() {
-        assertEquals("23:59", convertTimeToTxt.intToTxtTime(23, 59));
+        assertEquals("23:59", timeConverterUtil.intToTxtTime(23, 59));
     }
 
 }

@@ -47,7 +47,7 @@ import com.martinatanasov.oasis.dialog_view.SelectColor;
 import com.martinatanasov.oasis.model.UserPermission;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.util.AppSettings;
-import com.martinatanasov.oasis.util.ConvertTimeToTxt;
+import com.martinatanasov.oasis.util.TimeConverterUtil;
 import com.martinatanasov.oasis.util.EventValidator;
 import com.martinatanasov.oasis.util.ScreenManager;
 import com.martinatanasov.oasis.util.event.AlarmEvent;
@@ -73,6 +73,14 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
     LinearLayout expandableLayout;
     CardView cardView;
     DatePickerDialog datePickerDialog;
+    private final TimeConverterUtil timeToString = new TimeConverterUtil();
+    SwitchCompat allDaySw, soundNotSw, silentNotSw;
+    TimePickerDialog timePickerDialog;
+    private AddViewModel viewModel;
+    private Calendar calendar, calendar1;
+    private boolean firstTimeFocusText = true;
+    private boolean is24HourFormat = true;
+    private boolean isDateUpdatePending = false;
     private final ActivityResultLauncher<Intent> mapActivityLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
@@ -84,14 +92,6 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
                 }
             }
     );
-    SwitchCompat allDaySw, soundNotSw, silentNotSw;
-    private final ConvertTimeToTxt timeToString = new ConvertTimeToTxt();
-    private AddViewModel viewModel;
-    private Calendar calendar, calendar1;
-    private boolean firstTimeFocusText = true;
-    private boolean is24HourFormat = true;
-    private boolean isDateUpdatePending = false;
-    TimePickerDialog timePickerDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -119,9 +119,6 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_custom_arrow);
         }
-
-        //Change Back arrow button
-//        changeArrowBackBtn();
 
         //Focus first edit text
         if (firstTimeFocusText) {
@@ -307,13 +304,6 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
             }
         });
 
-        //Scale Text
-        /*
-        Scale fonts change getApplicationContext with context
-        Configuration configuration = getApplicationContext().getResources().getConfiguration();
-        configuration.fontScale = 3.0f;
-        getApplicationContext().createConfigurationContext(configuration);
-        */
     }
 
     private void initScreenManager() {
@@ -431,11 +421,6 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
             Toast.makeText(this, R.string.event_title_empty, Toast.LENGTH_SHORT).show();
         }
     }
-//    public static Fragment newInstance()
-//    {
-//        MyFragment myFragment = new MyFragment();
-//        return myFragment;
-//    }
 
     public void initAdvancedOptions() {
         manageDateAndTime();
@@ -579,10 +564,6 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
             viewModel.endMinutes.setValue(sMin);
         }
     }
-
-//    private boolean isEventTitleValid(String title) {
-//        return title == null || title.isEmpty();
-//    }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {

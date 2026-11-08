@@ -40,7 +40,6 @@ import java.util.function.Consumer;
 
 public class MapActivity extends AppCompatActivity implements AppSettings {
 
-    public static final String EXTRA_LOCATION = "extra_location";
     private MapView mapView;
     private AutoCompleteTextView searchEditText;
     private Button searchButton;
@@ -54,6 +53,7 @@ public class MapActivity extends AppCompatActivity implements AppSettings {
     private static final int QUERY_LIMIT = 5;
     private static final double DEFAULT_LOCATION_ZOOM = 10.0D;
     private static final double FOCUSED_LOCATION_ZOOM = 18.0D;
+    public static final String EXTRA_LOCATION = "extra_location";
     private static final String KEY_LOCATION_NAME = "key_location_name";
     private static final String KEY_LATITUDE = "key_latitude";
     private static final String KEY_LONGITUDE = "key_longitude";
