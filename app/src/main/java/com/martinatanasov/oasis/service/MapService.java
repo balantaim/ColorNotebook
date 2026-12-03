@@ -12,14 +12,14 @@
 
 package com.martinatanasov.oasis.service;
 
-import com.martinatanasov.oasis.model.LocationDTO;
+import com.martinatanasov.oasis.model.LocationDto;
 
 import java.util.List;
 
 public interface MapService {
 
-    LocationDTO search(String query);
+    LocationDto search(String query);
 
-    List<LocationDTO> suggest(String query, int limit);
+    List<LocationDto> suggest(String query, int limit);
 
 }

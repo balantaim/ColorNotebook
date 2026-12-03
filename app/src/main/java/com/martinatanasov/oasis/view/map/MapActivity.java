@@ -20,7 +20,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.martinatanasov.oasis.R;
-import com.martinatanasov.oasis.model.LocationDTO;
+import com.martinatanasov.oasis.model.LocationDto;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.service.MapService;
 import com.martinatanasov.oasis.service.MapServiceImpl;
@@ -142,7 +142,7 @@ public class MapActivity extends AppCompatActivity implements AppSettings {
         hideKeyboard();
         new Thread(() -> {
             try {
-                LocationDTO result = mapService.search(query);
+                LocationDto result = mapService.search(query);
                 if (result != null) {
                     runOnUiThread(() -> {
                         GeoPoint point = new GeoPoint(
@@ -177,9 +177,9 @@ public class MapActivity extends AppCompatActivity implements AppSettings {
         }
         new Thread(() -> {
             try {
-                List<LocationDTO> results = mapService.suggest(query, QUERY_LIMIT);
+                List<LocationDto> results = mapService.suggest(query, QUERY_LIMIT);
                 List<String> names = new ArrayList<>();
-                for (LocationDTO r : results) {
+                for (LocationDto r : results) {
                     names.add(r.locationName());
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

@@ -42,10 +42,10 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.martinatanasov.oasis.R;
-import com.martinatanasov.oasis.dialog_view.ApplyColor;
-import com.martinatanasov.oasis.dialog_view.ApplyPriority;
-import com.martinatanasov.oasis.dialog_view.PriorityDialog;
-import com.martinatanasov.oasis.dialog_view.SelectColor;
+import com.martinatanasov.oasis.dialogview.ApplyColor;
+import com.martinatanasov.oasis.dialogview.ApplyPriority;
+import com.martinatanasov.oasis.dialogview.PriorityDialog;
+import com.martinatanasov.oasis.dialogview.SelectColor;
 import com.martinatanasov.oasis.model.UserPermission;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.util.AppSettings;

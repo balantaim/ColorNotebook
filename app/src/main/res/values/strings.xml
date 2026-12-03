@@ -204,4 +204,20 @@
     <string name="about_dev_info">Created by:\n\n%1$s\n\nVersion %2$s</string>
     <string name="filter_summary_format">Filter - %1$s, %2$s</string>
     <string name="filter_icon">Filter icon</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">Backup &amp; Restore</string>
+    <string name="export_events">Export Events</string>
+    <string name="import_events">Import Events</string>
+    <string name="backup_success">Backup exported successfully</string>
+    <string name="backup_error">Export failed: </string>
+    <string name="import_success">Events imported successfully</string>
+    <string name="import_error">Import failed: </string>
+    <string name="invalid_json_error">Invalid JSON file format</string>
+    <string name="unsupported_version_error">Unsupported JSON version</string>
+    <string name="import_dialog_title">Import Events</string>
+    <string name="import_dialog_message">Events already exist in database. How would you like to proceed?</string>
+    <string name="import_option_replace">Replace Existing</string>
+    <string name="import_option_merge">Merge</string>
+    <string name="no_events_to_export">No events to export</string>
 </resources>

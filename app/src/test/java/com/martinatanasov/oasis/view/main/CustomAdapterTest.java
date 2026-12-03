@@ -25,7 +25,7 @@ import android.widget.TextView;
 import androidx.cardview.widget.CardView;
 import androidx.test.core.app.ApplicationProvider;
 
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.UserEventDto;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -51,7 +51,7 @@ public class CustomAdapterTest {
         Calendar future = Calendar.getInstance();
         future.add(Calendar.DAY_OF_MONTH, 1);
 
-        UserEventDTO futureEvent = createEvent(
+        UserEventDto futureEvent = createEvent(
                 1, // sound notification enabled
                 future.get(Calendar.YEAR),
                 (byte) future.get(Calendar.MONTH),
@@ -68,7 +68,7 @@ public class CustomAdapterTest {
         Calendar past = Calendar.getInstance();
         past.add(Calendar.DAY_OF_MONTH, -1);
 
-        UserEventDTO pastEvent = createEvent(
+        UserEventDto pastEvent = createEvent(
                 1, // sound notification enabled
                 past.get(Calendar.YEAR),
                 (byte) past.get(Calendar.MONTH),
@@ -85,7 +85,7 @@ public class CustomAdapterTest {
         Calendar past = Calendar.getInstance();
         past.add(Calendar.DAY_OF_MONTH, -1);
 
-        UserEventDTO pastEventWithSound = createEvent(
+        UserEventDto pastEventWithSound = createEvent(
                 1, // sound notification enabled
                 past.get(Calendar.YEAR),
                 (byte) past.get(Calendar.MONTH),
@@ -107,7 +107,7 @@ public class CustomAdapterTest {
         Calendar future = Calendar.getInstance();
         future.add(Calendar.DAY_OF_MONTH, 1);
 
-        UserEventDTO futureEventWithSound = createEvent(
+        UserEventDto futureEventWithSound = createEvent(
                 1, // sound notification enabled
                 future.get(Calendar.YEAR),
                 (byte) future.get(Calendar.MONTH),
@@ -129,7 +129,7 @@ public class CustomAdapterTest {
         Calendar future = Calendar.getInstance();
         future.add(Calendar.DAY_OF_MONTH, 1);
 
-        UserEventDTO futureEventWithSoundOff = createEvent(
+        UserEventDto futureEventWithSoundOff = createEvent(
                 0, // sound notification disabled
                 future.get(Calendar.YEAR),
                 (byte) future.get(Calendar.MONTH),
@@ -159,8 +159,8 @@ public class CustomAdapterTest {
         return holder;
     }
 
-    private UserEventDTO createEvent(int soundNotification, int year, byte month, byte day, byte hour, byte minute) {
-        return new UserEventDTO(
+    private UserEventDto createEvent(int soundNotification, int year, byte month, byte day, byte hour, byte minute) {
+        return new UserEventDto(
                 "1", "Test Title", "Test Location", "Test Note", 0, 0,
                 year, year, 0, soundNotification, 0,
                 month, day, hour, minute,

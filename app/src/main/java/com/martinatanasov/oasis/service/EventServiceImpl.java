@@ -16,9 +16,9 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.database.Cursor;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
-import com.martinatanasov.oasis.model.UpdateEventDTO;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
+import com.martinatanasov.oasis.model.UpdateEventDto;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.repository.EventDatabaseRepository;
 
 import java.time.Instant;
@@ -34,7 +34,7 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public long addEvent(AddEventDTO event) {
+    public long addEvent(AddEventDto event) {
         return database.addEvent(event);
     }
 
@@ -45,14 +45,14 @@ public class EventServiceImpl implements EventService {
 
     @Override
     @SuppressLint("NewApi")
-    public List<UserEventDTO> getUserEventDto() {
-        List<UserEventDTO> userEventDTO = new ArrayList<>();
+    public List<UserEventDto> getUserEventDto() {
+        List<UserEventDto> userEventDtos = new ArrayList<>();
         try (Cursor cursor = readAllEvents()) {
             if (cursor == null || cursor.getCount() == 0) {
-                return userEventDTO;
+                return userEventDtos;
             } else {
                 while (cursor.moveToNext()) {
-                    userEventDTO.add(new UserEventDTO(
+                    userEventDtos.add(new UserEventDto(
                             cursor.getString(0), //id
                             cursor.getString(1), //title
                             cursor.getString(2), //location
@@ -79,11 +79,11 @@ public class EventServiceImpl implements EventService {
                 }
             }
         }
-        return userEventDTO;
+        return userEventDtos;
     }
 
     @Override
-    public void updateEvent(UpdateEventDTO event) {
+    public void updateEvent(UpdateEventDto event) {
         database.updateEvent(event);
     }
 

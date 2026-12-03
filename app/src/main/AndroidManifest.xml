@@ -51,7 +51,7 @@
         <activity
             android:name=".view.backup.BackupActivity"
             android:exported="false"
-            android:label="@string/backup_title"
+            android:label="@string/backup_and_restore"
             android:parentActivityName=".view.main.MainActivity"
             android:theme="@style/Theme.DefaultColorNotebook" />
         <activity

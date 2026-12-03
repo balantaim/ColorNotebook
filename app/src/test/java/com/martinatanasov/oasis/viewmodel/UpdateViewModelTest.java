@@ -21,7 +21,7 @@ import android.app.Application;
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.test.core.app.ApplicationProvider;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
 
@@ -78,7 +78,7 @@ public class UpdateViewModelTest {
     public void testUpdateAndDeleteEvent() {
         long id;
         try (EventService eventService = new EventServiceImpl(application)) {
-            id = eventService.addEvent(new AddEventDTO(
+            id = eventService.addEvent(new AddEventDto(
                     "Title", "Loc", "Input", 0, 0,
                     2024, 1, 1, 10, 0,
                     2024, 1, 1, 11, 0,

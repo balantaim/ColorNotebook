@@ -24,7 +24,7 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.martinatanasov.oasis.BuildConfig;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
@@ -42,21 +42,21 @@ public class MainViewModel extends AndroidViewModel {
 
     private final EventService eventService;
     private final PreferencesManager preferencesManager;
-    private final MutableLiveData<List<UserEventDTO>> _events = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<List<UserEventDto>> _events = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> _searchQuery = new MutableLiveData<>("");
     private final MutableLiveData<OrderFilter> _orderFilter = new MutableLiveData<>(OrderFilter.DATE);
     private final MutableLiveData<PriorityFilter> _priorityFilter = new MutableLiveData<>(PriorityFilter.NONE);
-    private final MediatorLiveData<List<UserEventDTO>> _filteredEvents = new MediatorLiveData<>();
+    private final MediatorLiveData<List<UserEventDto>> _filteredEvents = new MediatorLiveData<>();
     private final MutableLiveData<Integer> _importantCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> _regularCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> _unimportantCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> _soundNotificationsCount = new MutableLiveData<>(0);
     private final MutableLiveData<Boolean> _isDataEmpty = new MutableLiveData<>(true);
-    public LiveData<List<UserEventDTO>> events = _events;
+    public LiveData<List<UserEventDto>> events = _events;
     public LiveData<String> searchQuery = _searchQuery;
     public LiveData<OrderFilter> orderFilter = _orderFilter;
     public LiveData<PriorityFilter> priorityFilter = _priorityFilter;
-    public LiveData<List<UserEventDTO>> filteredEvents = _filteredEvents;
+    public LiveData<List<UserEventDto>> filteredEvents = _filteredEvents;
     public LiveData<Integer> importantCount = _importantCount;
     public LiveData<Integer> regularCount = _regularCount;
     public LiveData<Integer> unimportantCount = _unimportantCount;
@@ -81,14 +81,14 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     @NonNull
-    private static List<UserEventDTO> getEventDTOs(List<UserEventDTO> allEvents, String query) {
-        List<UserEventDTO> result = new ArrayList<>(allEvents);
+    private static List<UserEventDto> getEventDTOs(List<UserEventDto> allEvents, String query) {
+        List<UserEventDto> result = new ArrayList<>(allEvents);
 
         // Apply Search
         if (query != null && !query.isEmpty()) {
             String search = query.toLowerCase();
-            List<UserEventDTO> filtered = new ArrayList<>();
-            for (UserEventDTO event : result) {
+            List<UserEventDto> filtered = new ArrayList<>();
+            for (UserEventDto event : result) {
                 if (event.txtEventTitle().toLowerCase().contains(search) ||
                         event.txtNode().toLowerCase().contains(search) ||
                         event.txtEventLocation().toLowerCase().contains(search)) {
@@ -102,7 +102,7 @@ public class MainViewModel extends AndroidViewModel {
 
     @SuppressLint("NewApi")
     private void applyFilter() {
-        List<UserEventDTO> allEvents = _events.getValue();
+        List<UserEventDto> allEvents = _events.getValue();
         String query = _searchQuery.getValue();
         OrderFilter order = _orderFilter.getValue();
         PriorityFilter priority = _priorityFilter.getValue();
@@ -112,7 +112,7 @@ public class MainViewModel extends AndroidViewModel {
             return;
         }
 
-        List<UserEventDTO> result = getEventDTOs(allEvents, query);
+        List<UserEventDto> result = getEventDTOs(allEvents, query);
 
         // Apply Priority Filter (Now as sorting primary key)
         int targetPriority = -1;
@@ -163,7 +163,7 @@ public class MainViewModel extends AndroidViewModel {
     /**
      * Set events directly for testing purposes.
      */
-    public void setEvents(List<UserEventDTO> events) {
+    public void setEvents(List<UserEventDto> events) {
         _events.setValue(events);
         _isDataEmpty.setValue(events.isEmpty());
         calculateCounters(events);
@@ -188,16 +188,16 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     public void loadData() {
-        List<UserEventDTO> eventList = eventService.getUserEventDto();
+        List<UserEventDto> eventList = eventService.getUserEventDto();
         _events.setValue(eventList);
         _isDataEmpty.setValue(eventList.isEmpty());
         calculateCounters(eventList);
     }
 
-    private void calculateCounters(List<UserEventDTO> eventList) {
+    private void calculateCounters(List<UserEventDto> eventList) {
         int importantCount = 0, regularCount = 0, unimportantCount = 0, soundNotificationCounter = 0;
         Calendar calendarNow = Calendar.getInstance();
-        for (UserEventDTO event : eventList) {
+        for (UserEventDto event : eventList) {
             if (event.isSoundAlarmActive(calendarNow)) {
                 soundNotificationCounter++;
             }

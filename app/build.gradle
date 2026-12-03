@@ -15,13 +15,17 @@ android {
         minSdkVersion 24
         targetSdkVersion 37
         versionCode 5
-        versionName "1.0.3"
+        versionName "1.2.4"
 
         Properties properties = new Properties()
         properties.load(project.rootProject.file("local.properties").newDataInputStream())
         buildConfigField "String", "LOADING_IMAGE", "\"${properties.getProperty("LOADING_IMAGE")}\""
         buildConfigField "String", "APP_WEBSITE", "\"${properties.getProperty("APP_WEBSITE")}\""
-        buildConfigField "String", "JSON_PARSER_VERSION", "\"${properties.getProperty("JSON_PARSER_VERSION", "1")}\""
+        def jsonParserVersion = properties.getProperty("JSON_PARSER_VERSION")
+        if (jsonParserVersion == null) {
+            throw new GradleException("JSON_PARSER_VERSION is missing in local.properties")
+        }
+        buildConfigField "int", "JSON_PARSER_VERSION", jsonParserVersion
 
         //Set supported per-app language
         resourceConfigurations += ['en', 'bg', 'ru']

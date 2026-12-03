@@ -28,7 +28,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIconTint="?attr/colorOnPrimary"
-        app:title="@string/backup_title"
+        app:title="@string/backup_and_restore"
         app:titleTextColor="?attr/colorOnPrimary" />
 
     <Button

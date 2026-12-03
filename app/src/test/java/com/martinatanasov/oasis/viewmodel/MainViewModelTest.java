@@ -22,8 +22,8 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.work.testing.WorkManagerTestInitHelper;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
 import com.martinatanasov.oasis.view.main.OrderFilter;
@@ -78,8 +78,8 @@ public class MainViewModelTest {
 
     @Test
     public void testPriorityNoneSorting() {
-        UserEventDTO oldImportant = new UserEventDTO("1", "Old Important", "", "", 0, 0, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(1000L), Instant.ofEpochMilli(1000L), 0);
-        UserEventDTO newUnimportant = new UserEventDTO("2", "New Unimportant", "", "", 0, 2, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(2000L), Instant.ofEpochMilli(2000L), 0);
+        UserEventDto oldImportant = new UserEventDto("1", "Old Important", "", "", 0, 0, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(1000L), Instant.ofEpochMilli(1000L), 0);
+        UserEventDto newUnimportant = new UserEventDto("2", "New Unimportant", "", "", 0, 2, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(2000L), Instant.ofEpochMilli(2000L), 0);
 
         viewModel.filteredEvents.observeForever(events -> {
         }); // Make it active
@@ -88,7 +88,7 @@ public class MainViewModelTest {
         viewModel.setOrderFilter(OrderFilter.DATE); // Newest first
         viewModel.setPriorityFilter(PriorityFilter.NONE);
 
-        List<UserEventDTO> filtered = viewModel.filteredEvents.getValue();
+        List<UserEventDto> filtered = viewModel.filteredEvents.getValue();
         assertNotNull(filtered);
         assertEquals(2, filtered.size());
         // With PriorityFilter.NONE, it should ONLY sort by date. Newest (2000L) should be first.
@@ -98,9 +98,9 @@ public class MainViewModelTest {
 
     @Test
     public void testPriorityFilteringSorting() {
-        UserEventDTO oldImportant = new UserEventDTO("1", "Old Important", "", "", 0, 0, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(1000L), Instant.ofEpochMilli(1000L), 0);
-        UserEventDTO newUnimportant = new UserEventDTO("2", "New Unimportant", "", "", 0, 2, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(2000L), Instant.ofEpochMilli(2000L), 0);
-        UserEventDTO oldUnimportant = new UserEventDTO("3", "Old Unimportant", "", "", 0, 2, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(500L), Instant.ofEpochMilli(500L), 0);
+        UserEventDto oldImportant = new UserEventDto("1", "Old Important", "", "", 0, 0, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(1000L), Instant.ofEpochMilli(1000L), 0);
+        UserEventDto newUnimportant = new UserEventDto("2", "New Unimportant", "", "", 0, 2, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(2000L), Instant.ofEpochMilli(2000L), 0);
+        UserEventDto oldUnimportant = new UserEventDto("3", "Old Unimportant", "", "", 0, 2, 2023, 2023, 0, 0, 0, (byte) 1, (byte) 1, (byte) 10, (byte) 0, (byte) 1, (byte) 1, (byte) 11, (byte) 0, Instant.ofEpochMilli(500L), Instant.ofEpochMilli(500L), 0);
 
         viewModel.filteredEvents.observeForever(events -> {
         }); // Make it active
@@ -109,7 +109,7 @@ public class MainViewModelTest {
         viewModel.setOrderFilter(OrderFilter.DATE); // Newest first
         viewModel.setPriorityFilter(PriorityFilter.UNIMPORTANT); // Prioritize Unimportant
 
-        List<UserEventDTO> filtered = viewModel.filteredEvents.getValue();
+        List<UserEventDto> filtered = viewModel.filteredEvents.getValue();
         assertNotNull(filtered);
         // Should have: New Unimportant (2000), Old Unimportant (500), Old Important (1000)
         assertEquals("New Unimportant", filtered.get(0).txtEventTitle());
@@ -143,7 +143,7 @@ public class MainViewModelTest {
         int year = futureCalendar.get(Calendar.YEAR);
 
         // Add one event with sound notification
-        AddEventDTO eventWithSound = new AddEventDTO(
+        AddEventDto eventWithSound = new AddEventDto(
                 "Title 1", "Location 1", "Node 1", 0, 0,
                 year, 1, 1, 10, 0,
                 year, 1, 1, 11, 0,
@@ -152,7 +152,7 @@ public class MainViewModelTest {
         );
 
         // Add one event without sound notification
-        AddEventDTO eventWithoutSound = new AddEventDTO(
+        AddEventDto eventWithoutSound = new AddEventDto(
                 "Title 2", "Location 2", "Node 2", 0, 0,
                 year, 1, 1, 10, 0,
                 year, 1, 1, 11, 0,
@@ -181,7 +181,7 @@ public class MainViewModelTest {
         Calendar pastCalendar = Calendar.getInstance();
         pastCalendar.add(Calendar.HOUR, -1);
 
-        AddEventDTO pastEvent = new AddEventDTO(
+        AddEventDto pastEvent = new AddEventDto(
                 "Past Event", "", "", 0, 0,
                 pastCalendar.get(Calendar.YEAR), pastCalendar.get(Calendar.MONTH), pastCalendar.get(Calendar.DAY_OF_MONTH),
                 pastCalendar.get(Calendar.HOUR_OF_DAY), pastCalendar.get(Calendar.MINUTE),
@@ -194,7 +194,7 @@ public class MainViewModelTest {
         Calendar futureCalendar = Calendar.getInstance();
         futureCalendar.add(Calendar.HOUR, 1);
 
-        AddEventDTO futureEvent = new AddEventDTO(
+        AddEventDto futureEvent = new AddEventDto(
                 "Future Event", "", "", 0, 0,
                 futureCalendar.get(Calendar.YEAR), futureCalendar.get(Calendar.MONTH), futureCalendar.get(Calendar.DAY_OF_MONTH),
                 futureCalendar.get(Calendar.HOUR_OF_DAY), futureCalendar.get(Calendar.MINUTE),
@@ -227,7 +227,7 @@ public class MainViewModelTest {
 
         long id;
         try (EventService eventService = new EventServiceImpl(application)) {
-            id = eventService.addEvent(new AddEventDTO(
+            id = eventService.addEvent(new AddEventDto(
                     "Search Target", "Loc", "Input", 0, 0,
                     2024, 1, 1, 10, 0,
                     2024, 1, 1, 11, 0,

@@ -10,10 +10,8 @@
  * For a copy, see <https://opensource.org/licenses/MIT>.
  */
 
-package com.martinatanasov.oasis.dialog_view;
+package com.martinatanasov.oasis.model;
 
-public interface ApplyPriority {
-
-    void setPriority(int status);
+public record LocationDto(double lat, double lon, String locationName) {
 
 }

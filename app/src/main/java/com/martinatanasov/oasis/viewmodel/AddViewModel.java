@@ -20,7 +20,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
 
@@ -80,7 +80,7 @@ public class AddViewModel extends AndroidViewModel {
     @SuppressLint("NewApi")
     public void addEvent() {
         Instant instant = Instant.now();
-        AddEventDTO addEventDTO = new AddEventDTO(
+        AddEventDto addEventDTO = new AddEventDto(
                 title.getValue(),
                 location.getValue(),
                 input.getValue(),

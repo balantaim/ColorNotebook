@@ -15,7 +15,7 @@ package com.martinatanasov.oasis.model;
 import java.time.Instant;
 import java.util.Calendar;
 
-public record UserEventDTO(String txtEventId,
+public record UserEventDto(String txtEventId,
                            String txtEventTitle, String txtEventLocation, String txtNode,
                            int int_color_picker, int int_avatar_picker,
                            int int_start_year, int int_end_year,

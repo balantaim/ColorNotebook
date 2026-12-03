@@ -14,21 +14,21 @@ package com.martinatanasov.oasis.service;
 
 import android.database.Cursor;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
-import com.martinatanasov.oasis.model.UpdateEventDTO;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
+import com.martinatanasov.oasis.model.UpdateEventDto;
+import com.martinatanasov.oasis.model.UserEventDto;
 
 import java.util.List;
 
 public interface EventService extends AutoCloseable {
 
-    long addEvent(AddEventDTO addEventDTO);
+    long addEvent(AddEventDto addEventDto);
 
     Cursor readAllEvents();
 
-    List<UserEventDTO> getUserEventDto();
+    List<UserEventDto> getUserEventDto();
 
-    void updateEvent(UpdateEventDTO updateEventDTO);
+    void updateEvent(UpdateEventDto updateEventDto);
 
     void deleteEventOnOneRow(String row_id);
 

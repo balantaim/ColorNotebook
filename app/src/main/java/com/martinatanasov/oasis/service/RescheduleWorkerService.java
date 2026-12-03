@@ -19,7 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.util.event.AlarmEvent;
 import com.martinatanasov.oasis.util.event.SilentNotificationWorker;
 
@@ -41,11 +41,11 @@ public class RescheduleWorkerService extends Worker {
         Context context = getApplicationContext();
 
         try (EventService eventService = new EventServiceImpl(context)) {
-            List<UserEventDTO> events = eventService.getUserEventDto();
+            List<UserEventDto> events = eventService.getUserEventDto();
             AlarmEvent alarmEvent = new AlarmEvent(context);
             Calendar now = Calendar.getInstance();
 
-            for (UserEventDTO event : events) {
+            for (UserEventDto event : events) {
                 // Sound notifications - only reschedule if in future
                 if (event.isSoundAlarmActive(now)) {
                     Calendar alarmTime = event.getStartCalendar();

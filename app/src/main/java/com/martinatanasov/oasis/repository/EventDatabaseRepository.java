@@ -24,8 +24,8 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 
 import com.martinatanasov.oasis.R;
-import com.martinatanasov.oasis.model.AddEventDTO;
-import com.martinatanasov.oasis.model.UpdateEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
+import com.martinatanasov.oasis.model.UpdateEventDto;
 
 public class EventDatabaseRepository extends SQLiteOpenHelper {
 
@@ -100,31 +100,31 @@ public class EventDatabaseRepository extends SQLiteOpenHelper {
 
     @SuppressLint("NewApi")
     public long addEvent(
-            AddEventDTO addEventDTO
+            AddEventDto addEventDto
     ) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
 
-        cv.put(COLUMN_TITLE, addEventDTO.title());
-        cv.put(COLUMN_LOCATION, addEventDTO.location());
-        cv.put(COLUMN_EVENT, addEventDTO.input());
-        cv.put(COLUMN_PICKED_COLOR, addEventDTO.color());
-        cv.put(COLUMN_PICKED_AVATAR, addEventDTO.avatar());
-        cv.put(COLUMN_START_YEAR, addEventDTO.startYear());
-        cv.put(COLUMN_START_MONTH, addEventDTO.startMonth());
-        cv.put(COLUMN_START_DAY, addEventDTO.startDay());
-        cv.put(COLUMN_START_HOUR, addEventDTO.startHour());
-        cv.put(COLUMN_START_MINUTES, addEventDTO.startMinutes());
-        cv.put(COLUMN_END_YEAR, addEventDTO.endYear());
-        cv.put(COLUMN_END_MONTH, addEventDTO.endMonth());
-        cv.put(COLUMN_END_DAY, addEventDTO.endDay());
-        cv.put(COLUMN_END_HOUR, addEventDTO.endHour());
-        cv.put(COLUMN_END_MINUTES, addEventDTO.endMinutes());
-        cv.put(COLUMN_CREATED_DATE, addEventDTO.createdDate().toEpochMilli());
-        cv.put(COLUMN_MODIFIED_DATE, addEventDTO.modifiedDate().toEpochMilli());
-        cv.put(COLUMN_DAY_EVENT, addEventDTO.allDay());
-        cv.put(COLUMN_SOUND_NOTIFICATION, addEventDTO.soundNotifications());
-        cv.put(COLUMN_SILENT_NOTIFICATIONS, addEventDTO.silentNotifications());
+        cv.put(COLUMN_TITLE, addEventDto.title());
+        cv.put(COLUMN_LOCATION, addEventDto.location());
+        cv.put(COLUMN_EVENT, addEventDto.input());
+        cv.put(COLUMN_PICKED_COLOR, addEventDto.color());
+        cv.put(COLUMN_PICKED_AVATAR, addEventDto.avatar());
+        cv.put(COLUMN_START_YEAR, addEventDto.startYear());
+        cv.put(COLUMN_START_MONTH, addEventDto.startMonth());
+        cv.put(COLUMN_START_DAY, addEventDto.startDay());
+        cv.put(COLUMN_START_HOUR, addEventDto.startHour());
+        cv.put(COLUMN_START_MINUTES, addEventDto.startMinutes());
+        cv.put(COLUMN_END_YEAR, addEventDto.endYear());
+        cv.put(COLUMN_END_MONTH, addEventDto.endMonth());
+        cv.put(COLUMN_END_DAY, addEventDto.endDay());
+        cv.put(COLUMN_END_HOUR, addEventDto.endHour());
+        cv.put(COLUMN_END_MINUTES, addEventDto.endMinutes());
+        cv.put(COLUMN_CREATED_DATE, addEventDto.createdDate().toEpochMilli());
+        cv.put(COLUMN_MODIFIED_DATE, addEventDto.modifiedDate().toEpochMilli());
+        cv.put(COLUMN_DAY_EVENT, addEventDto.allDay());
+        cv.put(COLUMN_SOUND_NOTIFICATION, addEventDto.soundNotifications());
+        cv.put(COLUMN_SILENT_NOTIFICATIONS, addEventDto.silentNotifications());
         cv.put(COLUMN_VERSION, 0);
 
         long result = db.insert(TABLE_NAME, null, cv);
@@ -150,35 +150,35 @@ public class EventDatabaseRepository extends SQLiteOpenHelper {
     }
 
     @SuppressLint("NewApi")
-    public void updateEvent(UpdateEventDTO updateEventDTO) {
+    public void updateEvent(UpdateEventDto updateEventDto) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
 
-        int incrementVersion = updateEventDTO.version() + 1;
+        int incrementVersion = updateEventDto.version() + 1;
 
-        cv.put(COLUMN_TITLE, updateEventDTO.title());
-        cv.put(COLUMN_LOCATION, updateEventDTO.location());
-        cv.put(COLUMN_EVENT, updateEventDTO.node());
-        cv.put(COLUMN_PICKED_COLOR, updateEventDTO.color());
-        cv.put(COLUMN_PICKED_AVATAR, updateEventDTO.avatar());
-        cv.put(COLUMN_START_YEAR, updateEventDTO.startYear());
-        cv.put(COLUMN_START_MONTH, updateEventDTO.startMonth());
-        cv.put(COLUMN_START_DAY, updateEventDTO.startDay());
-        cv.put(COLUMN_START_HOUR, updateEventDTO.startHour());
-        cv.put(COLUMN_START_MINUTES, updateEventDTO.startMinutes());
-        cv.put(COLUMN_END_YEAR, updateEventDTO.endYear());
-        cv.put(COLUMN_END_MONTH, updateEventDTO.endMonth());
-        cv.put(COLUMN_END_DAY, updateEventDTO.endDay());
-        cv.put(COLUMN_END_HOUR, updateEventDTO.endHour());
-        cv.put(COLUMN_END_MINUTES, updateEventDTO.endMinutes());
-        cv.put(COLUMN_CREATED_DATE, updateEventDTO.createdDate().toEpochMilli());
-        cv.put(COLUMN_MODIFIED_DATE, updateEventDTO.modifiedDate().toEpochMilli());
-        cv.put(COLUMN_DAY_EVENT, updateEventDTO.allDay());
-        cv.put(COLUMN_SOUND_NOTIFICATION, updateEventDTO.soundNotifications());
-        cv.put(COLUMN_SILENT_NOTIFICATIONS, updateEventDTO.silentNotifications());
+        cv.put(COLUMN_TITLE, updateEventDto.title());
+        cv.put(COLUMN_LOCATION, updateEventDto.location());
+        cv.put(COLUMN_EVENT, updateEventDto.node());
+        cv.put(COLUMN_PICKED_COLOR, updateEventDto.color());
+        cv.put(COLUMN_PICKED_AVATAR, updateEventDto.avatar());
+        cv.put(COLUMN_START_YEAR, updateEventDto.startYear());
+        cv.put(COLUMN_START_MONTH, updateEventDto.startMonth());
+        cv.put(COLUMN_START_DAY, updateEventDto.startDay());
+        cv.put(COLUMN_START_HOUR, updateEventDto.startHour());
+        cv.put(COLUMN_START_MINUTES, updateEventDto.startMinutes());
+        cv.put(COLUMN_END_YEAR, updateEventDto.endYear());
+        cv.put(COLUMN_END_MONTH, updateEventDto.endMonth());
+        cv.put(COLUMN_END_DAY, updateEventDto.endDay());
+        cv.put(COLUMN_END_HOUR, updateEventDto.endHour());
+        cv.put(COLUMN_END_MINUTES, updateEventDto.endMinutes());
+        cv.put(COLUMN_CREATED_DATE, updateEventDto.createdDate().toEpochMilli());
+        cv.put(COLUMN_MODIFIED_DATE, updateEventDto.modifiedDate().toEpochMilli());
+        cv.put(COLUMN_DAY_EVENT, updateEventDto.allDay());
+        cv.put(COLUMN_SOUND_NOTIFICATION, updateEventDto.soundNotifications());
+        cv.put(COLUMN_SILENT_NOTIFICATIONS, updateEventDto.silentNotifications());
         cv.put(COLUMN_VERSION, incrementVersion);
 
-        long result = db.update(TABLE_NAME, cv, "_id=? AND version=?", new String[]{updateEventDTO.row_id(), String.valueOf(updateEventDTO.version())});
+        long result = db.update(TABLE_NAME, cv, "_id=? AND version=?", new String[]{updateEventDto.row_id(), String.valueOf(updateEventDto.version())});
         if (result == -1 || result == 0) {
             //result = 0 no row matched (perhaps caused by version conflicts)
             //result = -1 indicate failure

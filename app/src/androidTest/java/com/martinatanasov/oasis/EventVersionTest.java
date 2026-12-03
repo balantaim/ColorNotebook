@@ -22,9 +22,9 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
-import com.martinatanasov.oasis.model.UpdateEventDTO;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
+import com.martinatanasov.oasis.model.UpdateEventDto;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
 
@@ -55,7 +55,7 @@ public class EventVersionTest {
     public void testVersionIncrementsOnUpdate() {
         // 1. Add event
         final long[] idArr = new long[1];
-        AddEventDTO addDto = new AddEventDTO(
+        AddEventDto addDto = new AddEventDto(
                 "Version Test", "Location", "Input", 0, 0,
                 2023, 10, 27, 10, 0,
                 2023, 10, 27, 11, 0,
@@ -71,13 +71,13 @@ public class EventVersionTest {
 
         // 2. Verify initial version is 0
         try (EventService eventService = new EventServiceImpl(context)) {
-            List<UserEventDTO> events = eventService.getUserEventDto();
-            UserEventDTO event = events.stream().filter(e -> e.txtEventId().equals(String.valueOf(id))).findFirst().orElse(null);
+            List<UserEventDto> events = eventService.getUserEventDto();
+            UserEventDto event = events.stream().filter(e -> e.txtEventId().equals(String.valueOf(id))).findFirst().orElse(null);
             assertNotNull(event);
             assertEquals(0, event.int_version());
 
             // 3. Update event
-            UpdateEventDTO updateDto = new UpdateEventDTO(
+            UpdateEventDto updateDto = new UpdateEventDto(
                     String.valueOf(id), "Updated Title", "Location", "Input", 0, 0,
                     2023, 10, 27, 10, 0,
                     2023, 10, 27, 11, 0,
@@ -104,7 +104,7 @@ public class EventVersionTest {
     public void testVersionDoesNotIncrementOnNotificationRemoval() {
         // 1. Add event
         final long[] idArr = new long[1];
-        AddEventDTO addDto = new AddEventDTO(
+        AddEventDto addDto = new AddEventDto(
                 "Notification Test", "Location", "Input", 0, 0,
                 2023, 10, 27, 10, 0,
                 2023, 10, 27, 11, 0,
@@ -120,8 +120,8 @@ public class EventVersionTest {
 
         try (EventService eventService = new EventServiceImpl(context)) {
             // 2. Verify initial version is 0
-            List<UserEventDTO> events = eventService.getUserEventDto();
-            UserEventDTO event = events.stream().filter(e -> e.txtEventId().equals(idStr)).findFirst().orElse(null);
+            List<UserEventDto> events = eventService.getUserEventDto();
+            UserEventDto event = events.stream().filter(e -> e.txtEventId().equals(idStr)).findFirst().orElse(null);
             assertNotNull(event);
             assertEquals(0, event.int_version());
 
@@ -158,7 +158,7 @@ public class EventVersionTest {
     public void testOptimisticLockingPreventsUpdateWithWrongVersion() {
         // 1. Add event
         final long[] idArr = new long[1];
-        AddEventDTO addDto = new AddEventDTO(
+        AddEventDto addDto = new AddEventDto(
                 "Locking Test", "Location", "Input", 0, 0,
                 2023, 10, 27, 10, 0,
                 2023, 10, 27, 11, 0,
@@ -174,7 +174,7 @@ public class EventVersionTest {
 
         try (EventService eventService = new EventServiceImpl(context)) {
             // 2. Attempt update with wrong version (e.g., version 1 when DB has 0)
-            UpdateEventDTO wrongVersionDto = new UpdateEventDTO(
+            UpdateEventDto wrongVersionDto = new UpdateEventDto(
                     idStr, "Stale Update", "Location", "Input", 0, 0,
                     2023, 10, 27, 10, 0,
                     2023, 10, 27, 11, 0,
@@ -189,8 +189,8 @@ public class EventVersionTest {
             });
 
             // 3. Verify record was NOT updated and version is still 0
-            List<UserEventDTO> events = eventService.getUserEventDto();
-            UserEventDTO event = events.stream().filter(e -> e.txtEventId().equals(idStr)).findFirst().orElse(null);
+            List<UserEventDto> events = eventService.getUserEventDto();
+            UserEventDto event = events.stream().filter(e -> e.txtEventId().equals(idStr)).findFirst().orElse(null);
             assertNotNull(event);
             assertEquals(0, event.int_version());
             assertEquals("Locking Test", event.txtEventTitle()); // Title should remain unchanged

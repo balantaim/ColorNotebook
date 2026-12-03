@@ -10,7 +10,7 @@
  * For a copy, see <https://opensource.org/licenses/MIT>.
  */
 
-package com.martinatanasov.oasis.dialog_view;
+package com.martinatanasov.oasis.dialogview;
 
 import android.app.AlertDialog;
 import android.app.Dialog;

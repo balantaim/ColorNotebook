@@ -204,4 +204,20 @@
     <string name="about_dev_info">Создано:\n\n%1$s\n\nВерсия %2$s</string>
     <string name="filter_summary_format">Фильтр - %1$s, %2$s</string>
     <string name="filter_icon">Иконка фильтра</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">Резервное копирование и восстановление</string>
+    <string name="export_events">Экспорт событий</string>
+    <string name="import_events">Импорт событий</string>
+    <string name="backup_success">Резервная копия успешно экспортирована</string>
+    <string name="backup_error">Ошибка экспорта: </string>
+    <string name="import_success">События успешно импортированы</string>
+    <string name="import_error">Ошибка импорта: </string>
+    <string name="invalid_json_error">Неверный формат JSON файла</string>
+    <string name="unsupported_version_error">Неподдерживаемая версия JSON</string>
+    <string name="import_dialog_title">Импорт событий</string>
+    <string name="import_dialog_message">События уже существуют в базе данных. Как вы хотите продолжить?</string>
+    <string name="import_option_replace">Заменить существующие</string>
+    <string name="import_option_merge">Объединить</string>
+    <string name="no_events_to_export">Нет событий для экспорта</string>
 </resources>

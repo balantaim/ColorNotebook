@@ -27,7 +27,7 @@ public class EventDTOsTest {
     @Test
     public void testAddEventDTO() {
         Instant now = Instant.now();
-        AddEventDTO dto = new AddEventDTO(
+        AddEventDto dto = new AddEventDto(
                 "Title", "Location", "Input", 1, 2,
                 2024, 5, 15, 10, 30,
                 2024, 5, 15, 11, 30,
@@ -60,7 +60,7 @@ public class EventDTOsTest {
     @Test
     public void testUpdateEventDTO() {
         Instant now = Instant.now();
-        UpdateEventDTO dto = new UpdateEventDTO(
+        UpdateEventDto dto = new UpdateEventDto(
                 "10", "Title", "Location", "Node", 1, 2,
                 2024, 5, 15, 10, 30,
                 2024, 5, 15, 11, 30,
@@ -82,7 +82,7 @@ public class EventDTOsTest {
         Calendar future = Calendar.getInstance();
         future.add(Calendar.DAY_OF_MONTH, 1);
 
-        UserEventDTO futureEventWithSound = new UserEventDTO(
+        UserEventDto futureEventWithSound = new UserEventDto(
                 "1", "Title", "Loc", "Node", 0, 0,
                 future.get(Calendar.YEAR), future.get(Calendar.YEAR), 0, 1, 0,
                 (byte) future.get(Calendar.MONTH), (byte) future.get(Calendar.DAY_OF_MONTH),
@@ -95,7 +95,7 @@ public class EventDTOsTest {
         assertTrue(futureEventWithSound.isSoundAlarmActive());
         assertTrue(futureEventWithSound.isSoundAlarmActive(Calendar.getInstance()));
 
-        UserEventDTO futureEventNoSound = new UserEventDTO(
+        UserEventDto futureEventNoSound = new UserEventDto(
                 "2", "Title", "Loc", "Node", 0, 0,
                 future.get(Calendar.YEAR), future.get(Calendar.YEAR), 0, 0, 0,
                 (byte) future.get(Calendar.MONTH), (byte) future.get(Calendar.DAY_OF_MONTH),
@@ -110,7 +110,7 @@ public class EventDTOsTest {
         Calendar past = Calendar.getInstance();
         past.add(Calendar.DAY_OF_MONTH, -1);
 
-        UserEventDTO pastEventWithSound = new UserEventDTO(
+        UserEventDto pastEventWithSound = new UserEventDto(
                 "3", "Title", "Loc", "Node", 0, 0,
                 past.get(Calendar.YEAR), past.get(Calendar.YEAR), 0, 1, 0,
                 (byte) past.get(Calendar.MONTH), (byte) past.get(Calendar.DAY_OF_MONTH),

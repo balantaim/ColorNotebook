@@ -47,7 +47,7 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.martinatanasov.oasis.R;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.service.RescheduleWorkerService;
 import com.martinatanasov.oasis.util.AppSettings;
@@ -452,7 +452,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 List<String> event_id = new ArrayList<>();
 
                 long id = viewHolder.getAbsoluteAdapterPosition();
-                UserEventDTO event = Objects.requireNonNull(viewModel.events.getValue()).get((int) id);
+                UserEventDto event = Objects.requireNonNull(viewModel.events.getValue()).get((int) id);
                 viewModel.removeEvent(event.txtEventId());
 
                 customAdapter.notifyDataSetChanged();
@@ -470,7 +470,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         WorkManager.getInstance(this).enqueue(rescheduleWork);
     }
 
-    public void setUpRecyclerView(List<UserEventDTO> data) {
+    public void setUpRecyclerView(List<UserEventDto> data) {
         customAdapter = new CustomAdapter(MainActivity.this, this, data);
         runOnUiThread(() -> {
             //Swipe to delete

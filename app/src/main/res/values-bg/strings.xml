@@ -204,4 +204,20 @@
     <string name="about_dev_info">Създадено от:\n\n%1$s\n\nВерсия %2$s</string>
     <string name="filter_summary_format">Филтър - %1$s, %2$s</string>
     <string name="filter_icon">Икона на филтър</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">Архивиране и възстановяване</string>
+    <string name="export_events">Експортиране на събития</string>
+    <string name="import_events">Импортиране на събития</string>
+    <string name="backup_success">Архивът е експортиран успешно</string>
+    <string name="backup_error">Експортирането неуспешно: </string>
+    <string name="import_success">Събитията са импортирани успешно</string>
+    <string name="import_error">Импортирането неуспешно: </string>
+    <string name="invalid_json_error">Невалиден JSON формат на файл</string>
+    <string name="unsupported_version_error">Неподдържана JSON версия</string>
+    <string name="import_dialog_title">Импортиране на събития</string>
+    <string name="import_dialog_message">Събитията вече съществуват в базата данни. Как желаете да продължите?</string>
+    <string name="import_option_replace">Замяна на съществуващите</string>
+    <string name="import_option_merge">Сливане</string>
+    <string name="no_events_to_export">Няма събития за експортиране</string>
 </resources>

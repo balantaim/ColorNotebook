@@ -10,20 +10,12 @@
  * For a copy, see <https://opensource.org/licenses/MIT>.
  */
 
-package com.martinatanasov.oasis.model;
+package com.martinatanasov.oasis.exception;
 
-import static org.junit.Assert.assertEquals;
+public class JsonParserVersionException extends RuntimeException {
 
-import org.junit.Test;
-
-public class LocationDTOTest {
-
-    @Test
-    public void testLocationDTO() {
-        LocationDTO location = new LocationDTO(42.6977, 23.3219, "Sofia, Bulgaria");
-        assertEquals(42.6977, location.lat(), 0.0001);
-        assertEquals(23.3219, location.lon(), 0.0001);
-        assertEquals("Sofia, Bulgaria", location.locationName());
+    public JsonParserVersionException(String message) {
+        super(message);
     }
 
 }

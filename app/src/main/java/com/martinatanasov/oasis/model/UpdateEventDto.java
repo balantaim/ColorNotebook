@@ -14,7 +14,7 @@ package com.martinatanasov.oasis.model;
 
 import java.time.Instant;
 
-public record UpdateEventDTO(String row_id,
+public record UpdateEventDto(String row_id,
                              String title, String location, String node,
                              int color, int avatar,
                              int startYear, int startMonth, int startDay, int startHour,

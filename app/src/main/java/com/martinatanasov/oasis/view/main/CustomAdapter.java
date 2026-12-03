@@ -32,7 +32,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.martinatanasov.oasis.R;
-import com.martinatanasov.oasis.model.UserEventDTO;
+import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.util.ColorUtil;
 import com.martinatanasov.oasis.view.update.UpdateActivity;
 
@@ -43,11 +43,11 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
 
     private final Context context;
     //private static final String TAG = "CustomAdapter";
-    private List<UserEventDTO> userModelList;
-    private List<UserEventDTO> userModelListFiltered;
+    private List<UserEventDto> userModelList;
+    private List<UserEventDto> userModelListFiltered;
     private final Activity activity;
 
-    public CustomAdapter(Activity activity, Context context, List<UserEventDTO> userModel) {
+    public CustomAdapter(Activity activity, Context context, List<UserEventDto> userModel) {
         this.userModelList = userModel;
         this.userModelListFiltered = userModel;
         this.context = context;
@@ -67,34 +67,34 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     }
 
     @SuppressLint("NewApi")
-    private void navigateToSelectedEvent(UserEventDTO userEventDTO) {
+    private void navigateToSelectedEvent(UserEventDto userEventDto) {
         Intent intent = new Intent(context, UpdateActivity.class);
-        intent.putExtra("id", String.valueOf(userEventDTO.txtEventId()));
-        intent.putExtra("title", (userEventDTO.txtEventTitle()));
-        intent.putExtra("location", userEventDTO.txtEventLocation());
-        intent.putExtra("input", userEventDTO.txtNode());
-        intent.putExtra("color", userEventDTO.int_color_picker());
-        intent.putExtra("avatar", userEventDTO.int_avatar_picker());
-        intent.putExtra("start_year", userEventDTO.int_start_year());
-        intent.putExtra("start_mouth", Integer.valueOf(userEventDTO.byte_start_month()));
-        intent.putExtra("start_day", Integer.valueOf(userEventDTO.byte_start_day()));
-        intent.putExtra("start_hour", Integer.valueOf(userEventDTO.byte_start_hour()));
-        intent.putExtra("start_minutes", Integer.valueOf(userEventDTO.byte_start_minutes()));
-        intent.putExtra("end_year", userEventDTO.int_end_year());
-        intent.putExtra("end_month", Integer.valueOf(userEventDTO.byte_end_month()));
-        intent.putExtra("end_day", Integer.valueOf(userEventDTO.byte_end_day()));
-        intent.putExtra("end_hour", Integer.valueOf(userEventDTO.byte_end_hour()));
-        intent.putExtra("end_minutes", Integer.valueOf(userEventDTO.byte_end_minutes()));
-        intent.putExtra("created_date", userEventDTO.instant_created_date().toEpochMilli());
-        intent.putExtra("modified_date", userEventDTO.instant_modified_date().toEpochMilli());
-        intent.putExtra("version", userEventDTO.int_version());
-        intent.putExtra("all_day", userEventDTO.int_all_day());
-        intent.putExtra("sound_notifications", userEventDTO.int_sound_notifications());
-        intent.putExtra("silent_notifications", userEventDTO.int_silent_notifications());
+        intent.putExtra("id", String.valueOf(userEventDto.txtEventId()));
+        intent.putExtra("title", (userEventDto.txtEventTitle()));
+        intent.putExtra("location", userEventDto.txtEventLocation());
+        intent.putExtra("input", userEventDto.txtNode());
+        intent.putExtra("color", userEventDto.int_color_picker());
+        intent.putExtra("avatar", userEventDto.int_avatar_picker());
+        intent.putExtra("start_year", userEventDto.int_start_year());
+        intent.putExtra("start_mouth", Integer.valueOf(userEventDto.byte_start_month()));
+        intent.putExtra("start_day", Integer.valueOf(userEventDto.byte_start_day()));
+        intent.putExtra("start_hour", Integer.valueOf(userEventDto.byte_start_hour()));
+        intent.putExtra("start_minutes", Integer.valueOf(userEventDto.byte_start_minutes()));
+        intent.putExtra("end_year", userEventDto.int_end_year());
+        intent.putExtra("end_month", Integer.valueOf(userEventDto.byte_end_month()));
+        intent.putExtra("end_day", Integer.valueOf(userEventDto.byte_end_day()));
+        intent.putExtra("end_hour", Integer.valueOf(userEventDto.byte_end_hour()));
+        intent.putExtra("end_minutes", Integer.valueOf(userEventDto.byte_end_minutes()));
+        intent.putExtra("created_date", userEventDto.instant_created_date().toEpochMilli());
+        intent.putExtra("modified_date", userEventDto.instant_modified_date().toEpochMilli());
+        intent.putExtra("version", userEventDto.int_version());
+        intent.putExtra("all_day", userEventDto.int_all_day());
+        intent.putExtra("sound_notifications", userEventDto.int_sound_notifications());
+        intent.putExtra("silent_notifications", userEventDto.int_silent_notifications());
         activity.startActivityForResult(intent, 1);
     }
 
-    private void setUpActiveIconReminder(MyViewHolder holder, UserEventDTO userEventDTO) {
+    private void setUpActiveIconReminder(MyViewHolder holder, UserEventDto userEventDTO) {
         if (userEventDTO.int_all_day() == 1) {
             holder.allDayIcon.setVisibility(View.VISIBLE);
         } else {
@@ -134,7 +134,7 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
                     filterResults.count = userModelListFiltered.size();
                 } else {
                     String search = constraint.toString().toLowerCase();
-                    List<UserEventDTO> userFilteredList = getUserEvents(search);
+                    List<UserEventDto> userFilteredList = getUserEvents(search);
                     filterResults.values = userFilteredList;
                     filterResults.count = userFilteredList.size();
                 }
@@ -146,7 +146,7 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
             protected void publishResults(CharSequence constraint, FilterResults results) {
                 try {
                     if (results.count > 0) {
-                        userModelList = (List<UserEventDTO>) results.values;
+                        userModelList = (List<UserEventDto>) results.values;
                         notifyDataSetChanged();
                     }
                 } catch (ClassCastException e) {
@@ -159,20 +159,20 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     }
 
     @NonNull
-    private List<UserEventDTO> getUserEvents(String search) {
-        List<UserEventDTO> userFilteredList = new ArrayList<>();
-        for (UserEventDTO userEventDTO : userModelListFiltered) {
-            if (userEventDTO.txtEventTitle().toLowerCase().contains(search) ||
-                    userEventDTO.txtNode().toLowerCase().contains(search) ||
-                    userEventDTO.txtEventLocation().toLowerCase().contains(search)) {
-                userFilteredList.add(userEventDTO);
+    private List<UserEventDto> getUserEvents(String search) {
+        List<UserEventDto> userFilteredList = new ArrayList<>();
+        for (UserEventDto userEventDto : userModelListFiltered) {
+            if (userEventDto.txtEventTitle().toLowerCase().contains(search) ||
+                    userEventDto.txtNode().toLowerCase().contains(search) ||
+                    userEventDto.txtEventLocation().toLowerCase().contains(search)) {
+                userFilteredList.add(userEventDto);
             }
         }
         return userFilteredList;
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    public void updateData(List<UserEventDTO> events) {
+    public void updateData(List<UserEventDto> events) {
         this.userModelListFiltered = events;
         this.userModelList = events;
         notifyDataSetChanged();
@@ -182,22 +182,22 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
-        UserEventDTO userEventDTO = userModelList.get(position);
+        UserEventDto userEventDto = userModelList.get(position);
         //SetUp title and length dynamically based on cached max title length
-        String title = userEventDTO.txtEventTitle();
+        String title = userEventDto.txtEventTitle();
 
         if (title != null) {
             holder.txtEventTitle.setText(title);
         }
         //SetUp background color
-        if (userEventDTO.int_color_picker() != 0) {
+        if (userEventDto.int_color_picker() != 0) {
             holder.cardViewEvent.setCardBackgroundColor(
-                    ContextCompat.getColor(context, getCurrentBackgroundColor(userEventDTO.int_color_picker()))
+                    ContextCompat.getColor(context, getCurrentBackgroundColor(userEventDto.int_color_picker()))
             );
         }
         //Show active reminder icon
-        setUpActiveIconReminder(holder, userEventDTO);
-        holder.mainLayout.setOnClickListener(v -> navigateToSelectedEvent(userEventDTO));
+        setUpActiveIconReminder(holder, userEventDto);
+        holder.mainLayout.setOnClickListener(v -> navigateToSelectedEvent(userEventDto));
     }
 
     public static class MyViewHolder extends RecyclerView.ViewHolder {

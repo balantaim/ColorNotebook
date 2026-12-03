@@ -15,7 +15,7 @@ package com.martinatanasov.oasis.service;
 import android.util.Log;
 
 import com.martinatanasov.oasis.BuildConfig;
-import com.martinatanasov.oasis.model.LocationDTO;
+import com.martinatanasov.oasis.model.LocationDto;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -43,17 +43,17 @@ public class MapServiceImpl implements MapService {
     }
 
     @Override
-    public LocationDTO search(String query) {
+    public LocationDto search(String query) {
         if (query == null || query.trim().isEmpty()) {
             return null;
         }
-        List<LocationDTO> results = suggest(query, 1);
+        List<LocationDto> results = suggest(query, 1);
         return results.isEmpty() ? null : results.get(0);
     }
 
     @Override
-    public List<LocationDTO> suggest(String query, int limit) {
-        List<LocationDTO> suggestions = new ArrayList<>();
+    public List<LocationDto> suggest(String query, int limit) {
+        List<LocationDto> suggestions = new ArrayList<>();
         if (query == null || query.trim().isEmpty()) {
             return suggestions;
         }
@@ -87,7 +87,7 @@ public class MapServiceImpl implements MapService {
                 double lon = place.getDouble("lon");
                 String locationName = place.optString("display_name");
 
-                suggestions.add(new LocationDTO(lat, lon, locationName));
+                suggestions.add(new LocationDto(lat, lon, locationName));
             }
         } catch (Exception e) {
             Log.e(TAG, "Http request error: ", e);

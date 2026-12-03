@@ -14,7 +14,7 @@ package com.martinatanasov.oasis.model;
 
 import java.time.Instant;
 
-public record AddEventDTO(String title, String location, String input,
+public record AddEventDto(String title, String location, String input,
                           int color, int avatar,
                           int startYear, int startMonth, int startDay, int startHour,
                           int startMinutes,

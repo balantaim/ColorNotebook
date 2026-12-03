@@ -40,10 +40,10 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.martinatanasov.oasis.R;
-import com.martinatanasov.oasis.dialog_view.ApplyColor;
-import com.martinatanasov.oasis.dialog_view.ApplyPriority;
-import com.martinatanasov.oasis.dialog_view.PriorityDialog;
-import com.martinatanasov.oasis.dialog_view.SelectColor;
+import com.martinatanasov.oasis.dialogview.ApplyColor;
+import com.martinatanasov.oasis.dialogview.ApplyPriority;
+import com.martinatanasov.oasis.dialogview.PriorityDialog;
+import com.martinatanasov.oasis.dialogview.SelectColor;
 import com.martinatanasov.oasis.model.UserPermission;
 import com.martinatanasov.oasis.repository.PreferencesManager;
 import com.martinatanasov.oasis.util.AppSettings;
@@ -73,7 +73,6 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
     LinearLayout expandableLayout;
     CardView cardView;
     DatePickerDialog datePickerDialog;
-    private final TimeConverterUtil timeToString = new TimeConverterUtil();
     SwitchCompat allDaySw, soundNotSw, silentNotSw;
     TimePickerDialog timePickerDialog;
     private AddViewModel viewModel;
@@ -81,6 +80,7 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
     private boolean firstTimeFocusText = true;
     private boolean is24HourFormat = true;
     private boolean isDateUpdatePending = false;
+    private final TimeConverterUtil timeToString = new TimeConverterUtil();
     private final ActivityResultLauncher<Intent> mapActivityLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {

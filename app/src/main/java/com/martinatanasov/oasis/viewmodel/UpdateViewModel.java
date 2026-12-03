@@ -20,7 +20,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.martinatanasov.oasis.model.UpdateEventDTO;
+import com.martinatanasov.oasis.model.UpdateEventDto;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
 
@@ -72,7 +72,7 @@ public class UpdateViewModel extends AndroidViewModel {
     @SuppressLint("NewApi")
     public void updateEvent() {
         Instant instant = Instant.now();
-        UpdateEventDTO updateEventDTO = new UpdateEventDTO(
+        UpdateEventDto updateEventDto = new UpdateEventDto(
                 id.getValue(),
                 title.getValue(),
                 location.getValue(),
@@ -88,7 +88,7 @@ public class UpdateViewModel extends AndroidViewModel {
                 isSilentNotification.getValue() ? 1 : 0,
                 version.getValue() != null ? version.getValue() : 0
         );
-        eventService.updateEvent(updateEventDTO);
+        eventService.updateEvent(updateEventDto);
         _eventUpdatedEvent.setValue(true);
     }
 

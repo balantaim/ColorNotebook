@@ -31,7 +31,7 @@ import androidx.test.uiautomator.Until;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
 
-import com.martinatanasov.oasis.model.AddEventDTO;
+import com.martinatanasov.oasis.model.AddEventDto;
 import com.martinatanasov.oasis.service.AlarmReceiverService;
 import com.martinatanasov.oasis.service.EventService;
 import com.martinatanasov.oasis.service.EventServiceImpl;
@@ -96,7 +96,7 @@ public class NotificationPersistenceTest {
                 Calendar future = Calendar.getInstance();
                 future.add(Calendar.MINUTE, 1);
 
-                eventIdArr[0] = eventService.addEvent(new AddEventDTO(
+                eventIdArr[0] = eventService.addEvent(new AddEventDto(
                         "Persistence Test",
                         "Test Location",
                         "Test Node",

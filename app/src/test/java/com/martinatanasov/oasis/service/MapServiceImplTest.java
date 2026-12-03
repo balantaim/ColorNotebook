@@ -15,7 +15,7 @@ package com.martinatanasov.oasis.service;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import com.martinatanasov.oasis.model.LocationDTO;
+import com.martinatanasov.oasis.model.LocationDto;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -43,10 +43,10 @@ public class MapServiceImplTest {
 
     @Test
     public void testSuggestNullQuery() {
-        List<LocationDTO> resultNull = mapService.suggest(null, 5);
+        List<LocationDto> resultNull = mapService.suggest(null, 5);
         assertTrue(resultNull.isEmpty());
 
-        List<LocationDTO> resultEmpty = mapService.suggest("  ", 5);
+        List<LocationDto> resultEmpty = mapService.suggest("  ", 5);
         assertTrue(resultEmpty.isEmpty());
     }
 
