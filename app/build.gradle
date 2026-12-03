@@ -21,6 +21,7 @@ android {
         properties.load(project.rootProject.file("local.properties").newDataInputStream())
         buildConfigField "String", "LOADING_IMAGE", "\"${properties.getProperty("LOADING_IMAGE")}\""
         buildConfigField "String", "APP_WEBSITE", "\"${properties.getProperty("APP_WEBSITE")}\""
+        buildConfigField "String", "JSON_PARSER_VERSION", "\"${properties.getProperty("JSON_PARSER_VERSION", "1")}\""
 
         //Set supported per-app language
         resourceConfigurations += ['en', 'bg', 'ru']
@@ -112,9 +113,9 @@ dependencies {
     implementation "androidx.recyclerview:recyclerview-selection:1.2.0"
 
     //Glide
-    implementation 'com.github.bumptech.glide:glide:5.0.9'
+    implementation 'com.github.bumptech.glide:glide:5.0.10'
     implementation 'androidx.activity:activity:1.13.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.9'
+    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.10'
 
     //Volley: http library
 //    implementation 'com.android.volley:volley:1.2.1'
@@ -123,8 +124,8 @@ dependencies {
     implementation "androidx.core:core:1.19.1"
 
     // Lifecycle MVVM
-    implementation "androidx.lifecycle:lifecycle-viewmodel:2.11.0"
-    implementation "androidx.lifecycle:lifecycle-livedata:2.11.0"
+    implementation "androidx.lifecycle:lifecycle-viewmodel:2.11.1"
+    implementation "androidx.lifecycle:lifecycle-livedata:2.11.1"
 
     //Http client
     implementation("com.squareup.okhttp3:okhttp:5.5.1")

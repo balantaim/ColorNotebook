@@ -49,6 +49,12 @@
             android:label="@string/chart"
             android:parentActivityName=".view.main.MainActivity" />
         <activity
+            android:name=".view.backup.BackupActivity"
+            android:exported="false"
+            android:label="@string/backup_title"
+            android:parentActivityName=".view.main.MainActivity"
+            android:theme="@style/Theme.DefaultColorNotebook" />
+        <activity
             android:name=".view.option.OptionActivity"
             android:exported="true"
             android:label="@string/my_menu_options"

@@ -53,6 +53,7 @@ import com.martinatanasov.oasis.service.RescheduleWorkerService;
 import com.martinatanasov.oasis.util.AppSettings;
 import com.martinatanasov.oasis.util.ScreenManager;
 import com.martinatanasov.oasis.util.event.VibrationUtil;
+import com.martinatanasov.oasis.view.backup.BackupActivity;
 import com.martinatanasov.oasis.viewmodel.MainViewModel;
 import com.martinatanasov.oasis.view.add.AddActivity;
 import com.martinatanasov.oasis.view.chart.ChartActivity;
@@ -398,6 +399,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             return true;
         } else if (itemId == R.id.options) {
             navigateToOptions();
+            return true;
+        } else if (itemId == R.id.backup) {
+            startActivity(new Intent(MainActivity.this, BackupActivity.class));
             return true;
         } else {
             return super.onOptionsItemSelected(item);

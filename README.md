@@ -22,6 +22,9 @@ pattern in the presentation layer
 
 **Project status:** in development
 
+**Download
+link:** [Google Play Store](https://play.google.com/store/apps/details?id=com.martinatanasov.oasis)
+
 ## Gallery
 
 ![Preview application](images/colorPhoto.png)

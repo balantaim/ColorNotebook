@@ -27,6 +27,11 @@
         android:icon="@drawable/ic_settings"
         android:title="@string/my_menu_options"
         app:showAsAction="ifRoom|collapseActionView"/>
+    <item
+        android:id="@+id/backup"
+        android:icon="@drawable/ic_event_settings"
+        android:title="@string/backup_and_restore"
+        app:showAsAction="ifRoom|collapseActionView" />
     <item android:id="@+id/delete_all"
         android:title="@string/my_menu_dell"
         android:icon="@drawable/ic_delete"
