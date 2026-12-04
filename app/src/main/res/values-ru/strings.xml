@@ -207,6 +207,7 @@
 
     <!-- Backup & Restore -->
     <string name="backup_and_restore">Резервное копирование и восстановление</string>
+    <string name="manual_backup_label">Резервное копирование вручную</string>
     <string name="export_events">Экспорт событий</string>
     <string name="import_events">Импорт событий</string>
     <string name="backup_success">Резервная копия успешно экспортирована</string>

@@ -207,6 +207,7 @@
 
     <!-- Backup & Restore -->
     <string name="backup_and_restore">Backup &amp; Restore</string>
+    <string name="manual_backup_label">Manual backup</string>
     <string name="export_events">Export Events</string>
     <string name="import_events">Import Events</string>
     <string name="backup_success">Backup exported successfully</string>

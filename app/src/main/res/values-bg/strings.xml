@@ -207,6 +207,7 @@
 
     <!-- Backup & Restore -->
     <string name="backup_and_restore">Архивиране и възстановяване</string>
+    <string name="manual_backup_label">Ръчно архивиране</string>
     <string name="export_events">Експортиране на събития</string>
     <string name="import_events">Импортиране на събития</string>
     <string name="backup_success">Архивът е експортиран успешно</string>
