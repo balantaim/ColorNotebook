@@ -1,10 +1,6 @@
 plugins {
     id 'com.android.application'
 }
-// Load keystore
-def keystorePropertiesFile = rootProject.file("keystore.properties")
-def keystoreProperties = new Properties()
-keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 
 android {
     namespace 'com.martinatanasov.oasis'
@@ -14,18 +10,12 @@ android {
         applicationId "com.martinatanasov.oasis"
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 5
+        versionCode 6
         versionName "1.2.4"
 
-        Properties properties = new Properties()
-        properties.load(project.rootProject.file("local.properties").newDataInputStream())
-        buildConfigField "String", "LOADING_IMAGE", "\"${properties.getProperty("LOADING_IMAGE")}\""
-        buildConfigField "String", "APP_WEBSITE", "\"${properties.getProperty("APP_WEBSITE")}\""
-        def jsonParserVersion = properties.getProperty("JSON_PARSER_VERSION")
-        if (jsonParserVersion == null) {
-            throw new GradleException("JSON_PARSER_VERSION is missing in local.properties")
-        }
-        buildConfigField "int", "JSON_PARSER_VERSION", jsonParserVersion
+        buildConfigField "String", "LOADING_IMAGE", stringConfig(getLocalProperty("LOADING_IMAGE"))
+        buildConfigField "String", "APP_WEBSITE", stringConfig(getLocalProperty("APP_WEBSITE"))
+        buildConfigField "int", "JSON_PARSER_VERSION", getLocalProperty("JSON_PARSER_VERSION")
 
         //Set supported per-app language
         resourceConfigurations += ['en', 'bg', 'ru']
@@ -50,10 +40,13 @@ android {
 
     signingConfigs {
         release {
-            storeFile file(keystoreProperties['storeFile'])
-            storePassword keystoreProperties['storePassword']
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
+            def storeFileVal = getKeystoreProperty('storeFile')
+            if (storeFileVal != null) {
+                storeFile file(storeFileVal)
+                storePassword getKeystoreProperty('storePassword')
+                keyAlias getKeystoreProperty('keyAlias')
+                keyPassword getKeystoreProperty('keyPassword')
+            }
         }
     }
 
@@ -173,4 +166,34 @@ dependencies {
     //Optional - Multiprocess support for WorkManager
     implementation "androidx.work:work-multiprocess:2.12.0"
 
+}
+
+// Property loading and validation helper functions
+static Properties loadPropertiesFile(File file) {
+    def props = new Properties()
+    if (file.exists()) {
+        file.withInputStream { props.load(it) }
+    }
+    return props
+}
+
+// String interpolation helper function (Use only for String properties)
+static String stringConfig(String value) {
+    return "\"${value}\""
+}
+
+// Get local properties and check validity
+String getLocalProperty(String key) {
+    def props = loadPropertiesFile(rootProject.file("local.properties"))
+    def value = props.getProperty(key)
+    if (value == null) {
+        throw new GradleException("Required property '${key}' is missing in local.properties")
+    }
+    return value
+}
+
+// Get keystore properties
+String getKeystoreProperty(String key) {
+    def props = loadPropertiesFile(rootProject.file("keystore.properties"))
+    return props.getProperty(key)
 }
