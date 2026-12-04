@@ -17,10 +17,7 @@ tutorial guide, navigation menu, animated views.
 Easypermissions, Glide, Gradle
 
 **Software architecture:** Layered (n-tier) architecture using the MVVM (Model-View-ViewModel)
-design
-pattern in the presentation layer
-
-**Project status:** in development
+design pattern in the presentation layer
 
 **Download
 link:** [Google Play Store](https://play.google.com/store/apps/details?id=com.martinatanasov.oasis)
@@ -48,6 +45,22 @@ link:** [Google Play Store](https://play.google.com/store/apps/details?id=com.ma
  </table>
 
  ![Final result on the phone](images/realistic.PNG)
+
+### Setup
+
+**Local environment:**
+
+Set parameters to `local.properties` in the project root (Required):
+
+- `LOADING_IMAGE` : String URL image
+
+- `APP_WEBSITE` : String URL
+
+- `JSON_PARSER_VERSION` : Int
+
+### Launch the app
+
+Via `Android Studio` and build variant `debug`
 
 ## Contact me
 
