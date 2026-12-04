@@ -12,9 +12,9 @@
 
 package com.martinatanasov.oasis.exception;
 
-public class JsonParserVersionException extends RuntimeException {
+public class JsonUnsupportedVersionException extends RuntimeException {
 
-    public JsonParserVersionException(String message) {
+    public JsonUnsupportedVersionException(String message) {
         super(message);
     }
 

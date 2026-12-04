@@ -12,6 +12,8 @@
 
 package com.martinatanasov.oasis.model;
 
-public record LocationDto(double lat, double lon, String locationName) {
+import androidx.annotation.NonNull;
+
+public record LocationDto(double lat, double lon, @NonNull String locationName) {
 
 }

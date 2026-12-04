@@ -17,7 +17,7 @@ import android.content.Context;
 import android.net.Uri;
 
 import com.martinatanasov.oasis.BuildConfig;
-import com.martinatanasov.oasis.exception.JsonParserVersionException;
+import com.martinatanasov.oasis.exception.JsonUnsupportedVersionException;
 import com.martinatanasov.oasis.model.AddEventDto;
 import com.martinatanasov.oasis.model.UserEventDto;
 
@@ -125,11 +125,11 @@ public class FileServiceImpl implements FileService {
     @Override
     public List<AddEventDto> extractEvents(String content) throws Exception {
         JSONObject root = new JSONObject(content);
-        int version = root.optInt(JSON_PARSER_VERSION_NAME, -1);
+        int version = root.getInt(JSON_PARSER_VERSION_NAME);
         int expectedVersion = BuildConfig.JSON_PARSER_VERSION;
 
         if (!isVersionSupported(version, expectedVersion)) {
-            throw new JsonParserVersionException("Unsupported " + JSON_PARSER_VERSION_NAME + ": " + version);
+            throw new JsonUnsupportedVersionException("Unsupported " + JSON_PARSER_VERSION_NAME + ": " + version);
         }
 
         JSONArray jsonEvents = root.getJSONArray("events");
@@ -137,27 +137,27 @@ public class FileServiceImpl implements FileService {
         for (int i = 0; i < jsonEvents.length(); i++) {
             JSONObject obj = jsonEvents.getJSONObject(i);
             AddEventDto dto = new AddEventDto(
-                    obj.optString("title", ""),
-                    obj.optString("location", ""),
-                    obj.optString("node", ""),
-                    obj.optInt("color", 0),
-                    obj.optInt("avatar", 0),
-                    obj.optInt("startYear", 2023),
-                    obj.optInt("startMonth", 0),
-                    obj.optInt("startDay", 1),
-                    obj.optInt("startHour", 0),
-                    obj.optInt("startMinutes", 0),
-                    obj.optInt("endYear", 2023),
-                    obj.optInt("endMonth", 0),
-                    obj.optInt("endDay", 1),
-                    obj.optInt("endHour", 0),
-                    obj.optInt("endMinutes", 0),
-                    Instant.ofEpochMilli(obj.optLong("createdDate", Instant.now().toEpochMilli())),
-                    Instant.ofEpochMilli(obj.optLong("modifiedDate", Instant.now().toEpochMilli())),
-                    obj.optInt("allDay", 0),
-                    obj.optInt("soundNotifications", 0),
-                    obj.optInt("silentNotifications", 0),
-                    obj.optInt("version", 0)
+                    obj.getString("title"),
+                    obj.getString("location"),
+                    obj.getString("node"),
+                    obj.getInt("color"),
+                    obj.getInt("avatar"),
+                    obj.getInt("startYear"),
+                    obj.getInt("startMonth"),
+                    obj.getInt("startDay"),
+                    obj.getInt("startHour"),
+                    obj.getInt("startMinutes"),
+                    obj.getInt("endYear"),
+                    obj.getInt("endMonth"),
+                    obj.getInt("endDay"),
+                    obj.getInt("endHour"),
+                    obj.getInt("endMinutes"),
+                    Instant.ofEpochMilli(obj.getLong("createdDate")),
+                    Instant.ofEpochMilli(obj.getLong("modifiedDate")),
+                    obj.getInt("allDay"),
+                    obj.getInt("soundNotifications"),
+                    obj.getInt("silentNotifications"),
+                    obj.getInt("version")
             );
             importedEvents.add(dto);
         }

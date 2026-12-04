@@ -26,6 +26,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.martinatanasov.oasis.BuildConfig;
 import com.martinatanasov.oasis.R;
+import com.martinatanasov.oasis.exception.JsonUnsupportedVersionException;
 import com.martinatanasov.oasis.model.AddEventDto;
 import com.martinatanasov.oasis.model.UserEventDto;
 import com.martinatanasov.oasis.repository.PreferencesManager;
@@ -35,6 +36,8 @@ import com.martinatanasov.oasis.service.FileService;
 import com.martinatanasov.oasis.service.FileServiceImpl;
 import com.martinatanasov.oasis.util.AppSettings;
 import com.martinatanasov.oasis.util.ScreenManager;
+
+import org.json.JSONException;
 
 import java.util.List;
 
@@ -126,8 +129,10 @@ public class BackupActivity extends AppCompatActivity implements AppSettings {
                 showImportDecisionDialog(importedEvents);
             }
 
-        } catch (IllegalArgumentException e) {
+        } catch (JsonUnsupportedVersionException e) {
             Toast.makeText(this, R.string.unsupported_version_error, Toast.LENGTH_LONG).show();
+        } catch (JSONException e) {
+            Toast.makeText(this, R.string.invalid_json_error, Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(this, getString(R.string.import_error) + e.getMessage(), Toast.LENGTH_LONG).show();
         }
