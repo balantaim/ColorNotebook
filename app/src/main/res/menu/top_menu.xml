@@ -23,14 +23,15 @@
         android:title="@string/my_menu_search"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always|collapseActionView" />
-    <item android:id="@+id/options"
-        android:icon="@drawable/ic_settings"
-        android:title="@string/my_menu_options"
-        app:showAsAction="ifRoom|collapseActionView"/>
     <item
         android:id="@+id/backup"
         android:icon="@drawable/ic_backup_and_restore"
         android:title="@string/backup_and_restore"
+        app:showAsAction="ifRoom|collapseActionView" />
+    <item
+        android:id="@+id/options"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/my_menu_options"
         app:showAsAction="ifRoom|collapseActionView" />
     <item android:id="@+id/delete_all"
         android:title="@string/my_menu_dell"

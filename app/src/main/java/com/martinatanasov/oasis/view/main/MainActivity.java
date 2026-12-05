@@ -60,7 +60,6 @@ import com.martinatanasov.oasis.view.chart.ChartActivity;
 import com.martinatanasov.oasis.view.option.OptionActivity;
 import com.martinatanasov.oasis.view.tutorial.TutorialActivity;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -331,7 +330,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.my_menu, menu);
+        inflater.inflate(R.menu.top_menu, menu);
         MenuItem menuItemSearch = menu.findItem(R.id.search);
         SearchView searchView = (SearchView) menuItemSearch.getActionView();
         assert searchView != null;
