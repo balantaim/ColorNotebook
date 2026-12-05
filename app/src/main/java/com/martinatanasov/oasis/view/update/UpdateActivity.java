@@ -459,7 +459,12 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
                 viewModel.isSoundNotification.setValue(false);
             }
             //Update DB
-            viewModel.updateEvent();
+            long result = viewModel.updateEvent();
+            if (result == -1 || result == 0) {
+                Toast.makeText(this, R.string.toast_failed_to_update, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, R.string.toast_successfully_updated, Toast.LENGTH_SHORT).show();
+            }
         } else {
             Toast.makeText(this, R.string.event_title_empty, Toast.LENGTH_SHORT).show();
         }
@@ -695,7 +700,12 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
         builder.setMessage(getString(R.string.alert_dialog_message_sure_to_dell));
         builder.setPositiveButton(R.string.yes, (dialog, which) -> {
             viewModel.isDeleteDialogShowing.setValue(false);
-            viewModel.deleteEvent();
+            long result = viewModel.deleteEvent();
+            if (result == -1) {
+                Toast.makeText(this, R.string.toast_fail_to_delete, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, R.string.toast_successfully_deleted, Toast.LENGTH_SHORT).show();
+            }
         });
         builder.setNegativeButton(R.string.no, (dialog, which) -> {
             viewModel.isDeleteDialogShowing.setValue(false);

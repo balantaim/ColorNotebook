@@ -28,13 +28,13 @@ public interface EventService extends AutoCloseable {
 
     List<UserEventDto> getUserEventDto();
 
-    void updateEvent(UpdateEventDto updateEventDto);
+    long updateEvent(UpdateEventDto updateEventDto);
 
-    void deleteEventOnOneRow(String row_id);
+    long deleteEventOnOneRow(String row_id);
 
     void deleteAllEvents();
 
-    void removeSoundNotification(String row_id);
+    long removeSoundNotification(String row_id);
 
     void removeSilentNotification(String row_id);
 

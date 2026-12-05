@@ -448,12 +448,14 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                //ToDo empty list
-                List<String> event_id = new ArrayList<>();
-
                 long id = viewHolder.getAbsoluteAdapterPosition();
                 UserEventDto event = Objects.requireNonNull(viewModel.events.getValue()).get((int) id);
-                viewModel.removeEvent(event.txtEventId());
+                long result = viewModel.removeEvent(event.txtEventId());
+                if (result == -1) {
+                    Toast.makeText(MainActivity.this, R.string.toast_fail_to_delete, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this, R.string.toast_successfully_deleted, Toast.LENGTH_SHORT).show();
+                }
 
                 customAdapter.notifyDataSetChanged();
             }
@@ -493,10 +495,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             });
             scroll_top.setOnClickListener(v -> recyclerView.smoothScrollToPosition(0));
         });
-    }
-
-    public void printDatabaseEmpty() {
-        Log.d("MainActivityController", "storeDataInArrays: There is no data");
     }
 
     public void shrinkMenuButton() {

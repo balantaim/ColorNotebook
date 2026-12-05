@@ -83,13 +83,13 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public void updateEvent(UpdateEventDto event) {
-        database.updateEvent(event);
+    public long updateEvent(UpdateEventDto event) {
+        return database.updateEvent(event);
     }
 
     @Override
-    public void deleteEventOnOneRow(String row_id) {
-        database.deleteEventOnOneRow(row_id);
+    public long deleteEventOnOneRow(String row_id) {
+        return database.deleteEventOnOneRow(row_id);
     }
 
     @Override
@@ -98,8 +98,8 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public void removeSoundNotification(String row_id) {
-        database.removeSoundNotification(row_id);
+    public long removeSoundNotification(String row_id) {
+        return database.removeSoundNotification(row_id);
     }
 
     @Override

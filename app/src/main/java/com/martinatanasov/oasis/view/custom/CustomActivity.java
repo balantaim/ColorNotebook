@@ -17,6 +17,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -61,7 +62,14 @@ public class CustomActivity extends AppCompatActivity implements AppSettings {
 
         updateTextFields(title, node, priority, color);
         //Cancel alarm
-        cancelBtn.setOnClickListener(view -> viewModel.cancelAlarm(id));
+        cancelBtn.setOnClickListener(view -> {
+            long result = viewModel.cancelAlarm(id);
+            if (result == -1) {
+                Toast.makeText(this, R.string.toast_fail_to_remove_alarm, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, R.string.toast_alarm_cancel, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void initScreenManager() {

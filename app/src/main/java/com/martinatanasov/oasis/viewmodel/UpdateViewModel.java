@@ -70,7 +70,7 @@ public class UpdateViewModel extends AndroidViewModel {
     }
 
     @SuppressLint("NewApi")
-    public void updateEvent() {
+    public long updateEvent() {
         Instant instant = Instant.now();
         UpdateEventDto updateEventDto = new UpdateEventDto(
                 id.getValue(),
@@ -88,13 +88,15 @@ public class UpdateViewModel extends AndroidViewModel {
                 isSilentNotification.getValue() ? 1 : 0,
                 version.getValue() != null ? version.getValue() : 0
         );
-        eventService.updateEvent(updateEventDto);
+        long result = eventService.updateEvent(updateEventDto);
         _eventUpdatedEvent.setValue(true);
+        return result;
     }
 
-    public void deleteEvent() {
-        eventService.deleteEventOnOneRow(id.getValue());
+    public long deleteEvent() {
+        long result = eventService.deleteEventOnOneRow(id.getValue());
         _eventDeletedEvent.setValue(true);
+        return result;
     }
 
     public void toggleExpanded() {

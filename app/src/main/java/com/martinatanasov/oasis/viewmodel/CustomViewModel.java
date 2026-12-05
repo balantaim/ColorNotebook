@@ -40,13 +40,14 @@ public class CustomViewModel extends AndroidViewModel {
         _isDone.setValue(done);
     }
 
-    public void cancelAlarm(String id) {
+    public long cancelAlarm(String id) {
+        long result = -1;
         if (Boolean.FALSE.equals(_isDone.getValue())) {
             AlarmEvent alarm = new AlarmEvent(getApplication());
             alarm.cancelAlarm(id);
 
             try {
-                eventService.removeSoundNotification(id);
+                result = eventService.removeSoundNotification(id);
                 eventService.removeSilentNotification(id);
                 SilentNotificationWorker.cancelSilentNotification(getApplication(), id);
             } catch (Exception e) {
@@ -54,6 +55,7 @@ public class CustomViewModel extends AndroidViewModel {
             }
             _isDone.setValue(true);
         }
+        return result;
     }
 
     @Override

@@ -221,12 +221,13 @@ public class MainViewModel extends AndroidViewModel {
         loadData();
     }
 
-    public void removeEvent(String idString) {
+    public long removeEvent(String idString) {
         AlarmEvent alarmEvent = new AlarmEvent(getApplication());
         alarmEvent.cancelAlarm(idString);
         SilentNotificationWorker.cancelSilentNotification(getApplication(), idString);
-        eventService.deleteEventOnOneRow(idString);
+        long result = eventService.deleteEventOnOneRow(idString);
         loadData();
+        return result;
     }
 
     private void createNotificationChannel() {

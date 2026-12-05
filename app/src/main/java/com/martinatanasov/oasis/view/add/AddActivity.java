@@ -415,7 +415,12 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
 
         if (eventTitle.getText().toString().length() > 1) {
             if (isEventTitleValid(eventTitle.getText().toString())) {
-                viewModel.addEvent();
+                long newId = viewModel.addEvent();
+                if (newId == -1) {
+                    Toast.makeText(this, R.string.toast_failed, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, R.string.toast_added, Toast.LENGTH_SHORT).show();
+                }
             }
         } else {
             Toast.makeText(this, R.string.event_title_empty, Toast.LENGTH_SHORT).show();
