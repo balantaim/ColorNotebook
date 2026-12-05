@@ -824,9 +824,7 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
             permissionList = new String[]{Manifest.permission.POST_NOTIFICATIONS
                     //, Manifest.permission.READ_EXTERNAL_STORAGE //Example for multiple permissions
             };
-            if (EasyPermissions.hasPermissions(this, permissionList)) {
-                Toast.makeText(this, R.string.permission_granted, Toast.LENGTH_SHORT).show();
-            } else {
+            if (!EasyPermissions.hasPermissions(this, permissionList)) {
                 EasyPermissions.requestPermissions(this,
                         getString(R.string.permission_reason),
                         UserPermission.NOTIFICATION_PERMISSION.getValue(),
@@ -850,7 +848,7 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
         if (requestCode == UserPermission.NOTIFICATION_PERMISSION.getValue()) {
             //We have permission code: 101
-            Toast.makeText(this, getString(R.string.permission_reason), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.permission_granted, Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -10,8 +10,8 @@ android {
         applicationId "com.martinatanasov.oasis"
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 6
-        versionName "1.2.4"
+        versionCode 7
+        versionName "1.2.6"
 
         buildConfigField "String", "LOADING_IMAGE", stringConfig(getLocalProperty("LOADING_IMAGE"))
         buildConfigField "String", "APP_WEBSITE", stringConfig(getLocalProperty("APP_WEBSITE"))

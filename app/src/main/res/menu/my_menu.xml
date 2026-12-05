@@ -29,7 +29,7 @@
         app:showAsAction="ifRoom|collapseActionView"/>
     <item
         android:id="@+id/backup"
-        android:icon="@drawable/ic_event_settings"
+        android:icon="@drawable/ic_backup_and_restore"
         android:title="@string/backup_and_restore"
         app:showAsAction="ifRoom|collapseActionView" />
     <item android:id="@+id/delete_all"
