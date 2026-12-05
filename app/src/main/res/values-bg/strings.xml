@@ -138,6 +138,7 @@
     <string name="toast_no_data">Няма данни</string>
     <string name="toast_added">Добавено успешно</string>
     <string name="toast_failed_to_update">Неуспешна актуализация</string>
+    <string name="toast_failed_to_add">Неуспешно добавяне на събитие</string>
     <string name="toast_successfully_updated">Актуализирано успешно!</string>
     <string name="toast_fail_to_delete">Неуспешно изтриване</string>
     <string name="toast_successfully_deleted">Изтрито успешно</string>

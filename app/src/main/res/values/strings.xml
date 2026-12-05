@@ -138,6 +138,7 @@
     <string name="toast_no_data">There is no data</string>
     <string name="toast_added">Added Successfully</string>
     <string name="toast_failed_to_update">Failed to Updated</string>
+    <string name="toast_failed_to_add">Failed to add event</string>
     <string name="toast_successfully_updated">Successfully Updated!</string>
     <string name="toast_fail_to_delete">Fail to delete</string>
     <string name="toast_successfully_deleted">Successfully deleted</string>

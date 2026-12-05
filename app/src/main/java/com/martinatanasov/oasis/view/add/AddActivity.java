@@ -258,6 +258,7 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
 
         viewModel.eventAddedEvent.observe(this, newId -> {
             if (newId != -1) {
+                Toast.makeText(this, R.string.toast_added, Toast.LENGTH_SHORT).show();
                 if (Boolean.TRUE.equals(viewModel.isSoundNotification.getValue())) {
                     initiateAlarm(String.valueOf(newId));
                 }
@@ -266,6 +267,8 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
                 }
                 startActivity(new Intent(this, MainActivity.class));
                 finish();
+            } else {
+                Toast.makeText(this, R.string.toast_failed_to_add, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -415,12 +418,7 @@ public class AddActivity extends AppCompatActivity implements ApplyColor, ApplyP
 
         if (eventTitle.getText().toString().length() > 1) {
             if (isEventTitleValid(eventTitle.getText().toString())) {
-                long newId = viewModel.addEvent();
-                if (newId == -1) {
-                    Toast.makeText(this, R.string.toast_failed, Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(this, R.string.toast_added, Toast.LENGTH_SHORT).show();
-                }
+                viewModel.addEvent();
             }
         } else {
             Toast.makeText(this, R.string.event_title_empty, Toast.LENGTH_SHORT).show();

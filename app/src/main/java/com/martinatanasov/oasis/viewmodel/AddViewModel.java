@@ -78,7 +78,7 @@ public class AddViewModel extends AndroidViewModel {
     }
 
     @SuppressLint("NewApi")
-    public void addEvent() {
+    public long addEvent() {
         Instant instant = Instant.now();
         AddEventDto addEventDTO = new AddEventDto(
                 title.getValue(),
@@ -97,6 +97,7 @@ public class AddViewModel extends AndroidViewModel {
         );
         long newId = eventService.addEvent(addEventDTO);
         _eventAddedEvent.setValue(newId);
+        return newId;
     }
 
     public void toggleExpanded() {
