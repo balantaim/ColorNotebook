@@ -21,7 +21,90 @@
         <item name="colorSecondary">@color/white_darker</item>
         <item name="colorSecondaryVariant">@color/teal_900</item>
         <item name="colorOnSecondary">@color/teal_900</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/gray</item>
+        <item name="badgeStyle">@color/gray</item>
+        <item name="customColorValue">@color/white</item>
+        <item name="colorError">@color/error_night</item>
+        <item name="cardBackgroundColor">@color/black</item>
+        <item name="addUpdateToolbarBackground">@android:color/transparent</item>
+        <item name="addUpdateToolbarTextColor">?attr/colorOnPrimary</item>
+        <!-- Transition Animation -->
+        <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
+    </style>
 
+    <style name="Theme.YellowCanaryColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/pick_amber</item>
+        <item name="colorPrimaryVariant">@color/pick_yellow</item>
+        <item name="colorOnPrimary">@color/yellow_light</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/white_darker</item>
+        <item name="colorSecondaryVariant">@color/pick_amber</item>
+        <item name="colorOnSecondary">@color/pick_amber</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/gray</item>
+        <item name="badgeStyle">@color/gray</item>
+        <item name="customColorValue">@color/white</item>
+        <item name="colorError">@color/error_night</item>
+        <item name="cardBackgroundColor">@color/black</item>
+        <item name="addUpdateToolbarBackground">@android:color/transparent</item>
+        <item name="addUpdateToolbarTextColor">?attr/colorOnPrimary</item>
+        <!-- Transition Animation -->
+        <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
+    </style>
+
+    <style name="Theme.OrangeColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/pick_orange</item>
+        <item name="colorPrimaryVariant">@color/pick_peach</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/white_darker</item>
+        <item name="colorSecondaryVariant">@color/pick_orange</item>
+        <item name="colorOnSecondary">@color/pick_orange</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/gray</item>
+        <item name="badgeStyle">@color/gray</item>
+        <item name="customColorValue">@color/white</item>
+        <item name="colorError">@color/error_night</item>
+        <item name="cardBackgroundColor">@color/black</item>
+        <item name="addUpdateToolbarBackground">@android:color/transparent</item>
+        <item name="addUpdateToolbarTextColor">?attr/colorOnPrimary</item>
+        <!-- Transition Animation -->
+        <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
+    </style>
+
+    <style name="Theme.ChristmasRedColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/error</item>
+        <item name="colorPrimaryVariant">@color/pick_deep_orange</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/white_darker</item>
+        <item name="colorSecondaryVariant">@color/error</item>
+        <item name="colorOnSecondary">@color/error</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/gray</item>
+        <item name="badgeStyle">@color/gray</item>
+        <item name="customColorValue">@color/white</item>
+        <item name="colorError">@color/error_night</item>
+        <item name="cardBackgroundColor">@color/black</item>
+        <item name="addUpdateToolbarBackground">@android:color/transparent</item>
+        <item name="addUpdateToolbarTextColor">?attr/colorOnPrimary</item>
+        <!-- Transition Animation -->
+        <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
+    </style>
+
+    <style name="Theme.PinkColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/pick_pink</item>
+        <item name="colorPrimaryVariant">@color/pick_rose</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/white_darker</item>
+        <item name="colorSecondaryVariant">@color/pick_pink</item>
+        <item name="colorOnSecondary">@color/pick_pink</item>
         <!-- Customize your theme here. -->
         <item name="android:windowBackground">@color/gray</item>
         <item name="badgeStyle">@color/gray</item>
@@ -43,7 +126,6 @@
         <item name="colorSecondary">@color/white</item>
         <item name="colorSecondaryVariant">@color/blue_300</item>
         <item name="colorOnSecondary">@color/blue_300</item>
-
         <!-- Customize your theme here. -->
         <item name="android:windowBackground">@color/purple_900</item>
         <item name="badgeStyle">@color/purple_900</item>
@@ -56,6 +138,47 @@
         <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
     </style>
 
+    <style name="Theme.VioletColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/pick_purple</item>
+        <item name="colorPrimaryVariant">@color/pick_lavender</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/white_darker</item>
+        <item name="colorSecondaryVariant">@color/pick_purple</item>
+        <item name="colorOnSecondary">@color/pick_purple</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/purple_900</item>
+        <item name="badgeStyle">@color/gray</item>
+        <item name="customColorValue">@color/white</item>
+        <item name="colorError">@color/error_night</item>
+        <item name="cardBackgroundColor">@color/black</item>
+        <item name="addUpdateToolbarBackground">@android:color/transparent</item>
+        <item name="addUpdateToolbarTextColor">?attr/colorOnPrimary</item>
+        <!-- Transition Animation -->
+        <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
+    </style>
+
+    <style name="Theme.BrownColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/brown</item>
+        <item name="colorPrimaryVariant">@color/pick_bronze</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/white_darker</item>
+        <item name="colorSecondaryVariant">@color/brown</item>
+        <item name="colorOnSecondary">@color/brown</item>
+        <!-- Customize your theme here. -->
+        <item name="android:windowBackground">@color/gray</item>
+        <item name="badgeStyle">@color/gray</item>
+        <item name="customColorValue">@color/white</item>
+        <item name="colorError">@color/error_night</item>
+        <item name="cardBackgroundColor">@color/black</item>
+        <item name="addUpdateToolbarBackground">@android:color/transparent</item>
+        <item name="addUpdateToolbarTextColor">?attr/colorOnPrimary</item>
+        <item name="android:windowAnimationStyle">@style/CustomAnimation</item>
+    </style>
+
     <style name="Theme.DarkColorNotebook" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/gray_new</item>
@@ -65,7 +188,6 @@
         <item name="colorSecondary">@color/white</item>
         <item name="colorSecondaryVariant">@color/black</item>
         <item name="colorOnSecondary">@color/gray</item>
-
         <!-- Customize your theme here. -->
         <item name="android:windowBackground">@color/black</item>
         <item name="badgeStyle">@color/gray</item>
@@ -104,7 +226,6 @@
         <item name="colorSecondary">@color/white_darker</item>
         <item name="colorSecondaryVariant">@color/teal_900</item>
         <item name="colorOnSecondary">@color/teal_900</item>
-
         <!-- Customize your theme here. -->
         <item name="android:windowBackground">@color/gray</item>
         <item name="badgeStyle">@color/purple_900</item>
@@ -121,4 +242,5 @@
     <style name="CustomBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
         <item name="android:background">@android:color/transparent</item>
     </style>
+
 </resources>

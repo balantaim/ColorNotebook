@@ -810,8 +810,14 @@ public class UpdateActivity extends AppCompatActivity implements ApplyColor, App
         PreferencesManager preferencesManager = new PreferencesManager(this);
         int theme = preferencesManager.getCurrentTheme();
         switch (theme) {
-            case 1 -> setTheme(R.style.Theme_BlueColorNotebook);
-            case 2 -> setTheme(R.style.Theme_DarkColorNotebook);
+            case 1 -> setTheme(R.style.Theme_YellowCanaryColorNotebook);
+            case 2 -> setTheme(R.style.Theme_OrangeColorNotebook);
+            case 3 -> setTheme(R.style.Theme_ChristmasRedColorNotebook);
+            case 4 -> setTheme(R.style.Theme_PinkColorNotebook);
+            case 5 -> setTheme(R.style.Theme_BlueColorNotebook);
+            case 6 -> setTheme(R.style.Theme_VioletColorNotebook);
+            case 7 -> setTheme(R.style.Theme_BrownColorNotebook);
+            case 8 -> setTheme(R.style.Theme_DarkColorNotebook);
             default -> setTheme(R.style.Theme_DefaultColorNotebook);
         }
     }

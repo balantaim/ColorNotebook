@@ -58,5 +58,12 @@
     <color name="pick_charcoal">#37474F</color>
     <color name="pick_bronze">#A1887F</color>
     <color name="pick_plum">#8E24AA</color>
+    <color name="pink_light">#F8BBD0</color>
+    <color name="red_light">#FB8E97</color>
+    <color name="violet_light">#E1BEE7</color>
+    <color name="yellow_light">#FFF9C4</color>
+    <color name="yellow_light_background">#E7E07E</color>
+    <color name="brown_light">#B49A8B</color>
+    <color name="orange_light">#FFE0B2</color>
 
 </resources>

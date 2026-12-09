@@ -19,7 +19,13 @@
 
     <string-array name="skin_array">
         <item>Тюркоаз</item>
+        <item>Жълто канарче</item>
+        <item>Оранжево</item>
+        <item>Червена коледа</item>
+        <item>Розово</item>
         <item>Синьо</item>
+        <item>Виолетово</item>
+        <item>Кафяво</item>
         <item>Черно</item>
     </string-array>
     <string-array name="language_array">
