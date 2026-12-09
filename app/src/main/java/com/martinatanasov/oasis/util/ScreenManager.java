@@ -17,6 +17,8 @@ import android.view.View;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -27,7 +29,7 @@ import com.martinatanasov.oasis.R;
 
 public final class ScreenManager {
 
-    public ScreenManager(ComponentActivity activity, View content) {
+    public ScreenManager(@Nullable ComponentActivity activity, @Nullable View content) {
         if (activity != null) {
             EdgeToEdge.enable(activity);
             configureSystemBarIcons(activity);
@@ -37,7 +39,7 @@ public final class ScreenManager {
         }
     }
 
-    private void configureSystemBarIcons(ComponentActivity activity) {
+    private void configureSystemBarIcons(@NonNull ComponentActivity activity) {
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(
                 activity.getWindow(),
                 activity.getWindow().getDecorView()
@@ -53,7 +55,7 @@ public final class ScreenManager {
         controller.setAppearanceLightNavigationBars(!isDarkTheme);
     }
 
-    private void applyInsets(View root) {
+    private void applyInsets(@NonNull View root) {
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets systemInsets = insets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
@@ -99,7 +101,11 @@ public final class ScreenManager {
         });
     }
 
-    private View findToolbar(View root) {
+    @Nullable
+    private View findToolbar(@Nullable View root) {
+        if (root == null) {
+            return null;
+        }
         int[] toolbarIds = new int[]{
                 R.id.toolbar,
                 R.id.toolbar_add,

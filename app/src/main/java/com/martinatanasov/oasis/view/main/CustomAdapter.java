@@ -27,6 +27,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
@@ -41,13 +42,16 @@ import java.util.List;
 
 public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHolder> implements Filterable {
 
+    @NonNull
     private final Context context;
-    //private static final String TAG = "CustomAdapter";
-    private List<UserEventDto> userModelList;
-    private List<UserEventDto> userModelListFiltered;
+    @Nullable
     private final Activity activity;
+    @NonNull
+    private List<UserEventDto> userModelList;
+    @NonNull
+    private List<UserEventDto> userModelListFiltered;
 
-    public CustomAdapter(Activity activity, Context context, List<UserEventDto> userModel) {
+    public CustomAdapter(@Nullable Activity activity, @NonNull Context context, @NonNull List<UserEventDto> userModel) {
         this.userModelList = userModel;
         this.userModelListFiltered = userModel;
         this.context = context;
@@ -67,7 +71,7 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     }
 
     @SuppressLint("NewApi")
-    private void navigateToSelectedEvent(UserEventDto userEventDto) {
+    private void navigateToSelectedEvent(@NonNull UserEventDto userEventDto) {
         Intent intent = new Intent(context, UpdateActivity.class);
         intent.putExtra("id", String.valueOf(userEventDto.txtEventId()));
         intent.putExtra("title", (userEventDto.txtEventTitle()));
@@ -91,10 +95,14 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
         intent.putExtra("all_day", userEventDto.int_all_day());
         intent.putExtra("sound_notifications", userEventDto.int_sound_notifications());
         intent.putExtra("silent_notifications", userEventDto.int_silent_notifications());
-        activity.startActivityForResult(intent, 1);
+        if (activity != null) {
+            activity.startActivityForResult(intent, 1);
+        } else {
+            context.startActivity(intent);
+        }
     }
 
-    private void setUpActiveIconReminder(MyViewHolder holder, UserEventDto userEventDTO) {
+    private void setUpActiveIconReminder(@NonNull MyViewHolder holder, @NonNull UserEventDto userEventDTO) {
         if (userEventDTO.int_all_day() == 1) {
             holder.allDayIcon.setVisibility(View.VISIBLE);
         } else {
@@ -123,11 +131,12 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
         return userModelList.size();
     }
 
+    @NonNull
     @Override
     public Filter getFilter() {
         return new Filter() {
             @Override
-            protected FilterResults performFiltering(CharSequence constraint) {
+            protected FilterResults performFiltering(@Nullable CharSequence constraint) {
                 FilterResults filterResults = new FilterResults();
                 if (constraint == null || constraint.length() == 0) {
                     filterResults.values = userModelListFiltered;
@@ -143,10 +152,12 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
 
             @SuppressLint("NotifyDataSetChanged")
             @Override
-            protected void publishResults(CharSequence constraint, FilterResults results) {
+            protected void publishResults(@Nullable CharSequence constraint, @NonNull FilterResults results) {
                 try {
-                    if (results.count > 0) {
-                        userModelList = (List<UserEventDto>) results.values;
+                    if (results.count > 0 && results.values instanceof List) {
+                        @SuppressWarnings("unchecked")
+                        List<UserEventDto> castedList = (List<UserEventDto>) results.values;
+                        userModelList = castedList;
                         notifyDataSetChanged();
                     }
                 } catch (ClassCastException e) {
@@ -159,7 +170,7 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     }
 
     @NonNull
-    private List<UserEventDto> getUserEvents(String search) {
+    private List<UserEventDto> getUserEvents(@NonNull String search) {
         List<UserEventDto> userFilteredList = new ArrayList<>();
         for (UserEventDto userEventDto : userModelListFiltered) {
             if (userEventDto.txtEventTitle().toLowerCase().contains(search) ||
@@ -172,7 +183,7 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    public void updateData(List<UserEventDto> events) {
+    public void updateData(@NonNull List<UserEventDto> events) {
         this.userModelListFiltered = events;
         this.userModelList = events;
         notifyDataSetChanged();
@@ -181,7 +192,6 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.MyViewHold
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-
         UserEventDto userEventDto = userModelList.get(position);
         //SetUp title and length dynamically based on cached max title length
         String title = userEventDto.txtEventTitle();
